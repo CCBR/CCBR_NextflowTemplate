@@ -36,6 +36,7 @@ jobs:
           pip install .[dev]
       - id: changed-files
         name: Check changed files
+        if: github.event_name == 'pull_request'
         uses: knu/changed-files@v1
         with:
           paths: |
