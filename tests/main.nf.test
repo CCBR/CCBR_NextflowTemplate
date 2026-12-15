@@ -1,0 +1,27 @@
+nextflow_pipeline {
+
+    name "Test pipeline"
+    script "../main.nf"
+    profile "ci_stub"
+
+    tag "pipeline"
+
+    test("ci_stub profile runs successfully") {
+
+        options "-stub"
+
+        when {
+            params {
+                input = "${projectDir}/assets/samplesheet.csv"
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            assertAll (
+                { assert workflow.success }
+            )
+        }
+    }
+
+}

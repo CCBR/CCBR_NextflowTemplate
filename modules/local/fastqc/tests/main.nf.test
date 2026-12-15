@@ -30,4 +30,27 @@ nextflow_process {
         }
     }
 
+    test("sarscov2 single-end [fastq] - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [ id: 'test', single_end:true ],
+                    [ file(params.test_data['sarscov2']['illumina'].test_1_fastq_gz, checkIfExists: true) ]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll (
+                { assert process.success },
+                { assert snapshot(process.out.html, process.out.zip).match() }
+            )
+        }
+    }
+
 }
