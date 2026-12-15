@@ -1,6 +1,7 @@
 name: docs
 # Render the Quarto website in docs/ and deploy it to a version subfolder of gh-pages
 # with quarto-version-selector (https://github.com/CCBR/quarto-version-selector).
+# For pull requests, download website-html from the workflow run's Artifacts section.
 on:
   workflow_dispatch:
   release:
@@ -10,26 +11,71 @@ on:
     paths:
       - "docs/**"
       - "**.md"
+      - conf/genomes.config
+      - nextflow_schema.json
+      - pyproject.toml
+      - .github/workflows/docs-quarto.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "**.md"
+      - conf/genomes.config
+      - nextflow_schema.json
+      - pyproject.toml
       - .github/workflows/docs-quarto.yml
 
-# Deploys share one docs branch: run them one at a time.
-concurrency:
-  group: docs-deploy
-  cancel-in-progress: false
-
-permissions:
-  contents: write # push to gh-pages
-  pages: write # request a Pages build after the push
-
 jobs:
-  deploy-docs:
+  preview:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Quarto and Jupyter come from the pixi docs environment in pyproject.toml.
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          environments: docs
+          activate-environment: docs
+      - name: Render Quarto preview
+        working-directory: docs/
+        run: quarto render --output-dir _site
+        env:
+          GH_TOKEN: ${{ github.token }} # contributors page queries the GitHub API
+      - name: Upload website preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: website-html
+          path: docs/_site/
+          if-no-files-found: error
+
+  deploy-docs:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Deploys share one docs branch: run them one at a time.
+    concurrency:
+      group: docs-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: write # push to gh-pages
+      pages: write # request a Pages build after the push
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # tags and history are needed to determine the docs version
-      - uses: quarto-dev/quarto-actions/setup@v2
-      - uses: CCBR/quarto-version-selector/.github/actions/deploy-version@main
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          environments: docs
+          activate-environment: docs
+      # deploy-version sets up its own Python, so point Quarto at the pixi environment.
+      - run: echo "QUARTO_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+      - uses: CCBR/quarto-version-selector/.github/actions/deploy-version@v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }} # contributors page queries the GitHub API
         with:
           github-token: ${{ github.token }}
+          version-selector-version: v1.0.0
           path: docs
