@@ -3,8 +3,13 @@ project:
   output-dir: _site
   render:
     - "*.md"
+    - "*.qmd"
     - "user-guide/*.md"
+    - "user-guide/*.qmd"
     - "!_*.md"
+    - "!**/_*.qmd"
+  resources:
+    - "_extensions/CCBR/LICENSE.md"
 
 website:
   title: "TOOL_NAME"
@@ -46,13 +51,17 @@ website:
             text: 4. Expected Output
           - href: user-guide/test-info.md
             text: 5. Running Test Data
+          - href: user-guide/params.qmd
+            text: Pipeline Parameters
+          - href: user-guide/genomes.qmd
+            text: Reference Genomes
           - href: user-guide/troubleshooting.md
             text: Troubleshooting
       - section: FAQ
         contents:
           - href: contributing.md
             text: How to contribute
-          - href: contributors.md
+          - href: contributors.qmd
             text: Contributors
       - href: changelog.md
         text: Changelog

@@ -1,0 +1,34 @@
+---
+pagetitle: Reference Genomes
+aliases: [genomes/]
+---
+
+# Genomes
+
+{{< include _genome-list.qmd >}}
+
+## Supported reference genomes
+
+These genomes are available on Biowulf. The lists are generated from
+[`conf/genomes.config`](https://github.com/CCBR/TOOL_NAME/blob/main/conf/genomes.config).
+
+### Reference Genomes
+
+These genomes can be passed to the `--genome` parameter.
+
+```{python}
+#| echo: false
+#| output: asis
+genomes = read_genomes("../../conf/genomes.config")
+print_genomes(genomes, REFERENCE_KEYS)
+```
+
+### Spike-in Genomes
+
+These genomes can be passed to the `--spike_genome` parameter.
+
+```{python}
+#| echo: false
+#| output: asis
+print_genomes(genomes, SPIKE_IN_KEYS)
+```
