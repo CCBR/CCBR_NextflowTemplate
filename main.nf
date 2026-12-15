@@ -43,6 +43,12 @@ workflow {
 
     workflow.onComplete = {
         if (!workflow.stubRun && !workflow.commandLine.contains('-preview')) {
+            if (workflow.profile.tokenize(',').contains('slurm')) {
+                def warning = Utils.jobby(workflow.launchDir)
+                if (warning) {
+                    log.warn warning
+                }
+            }
             def message = Utils.spooker(workflow)
             if (message) {
                 println message

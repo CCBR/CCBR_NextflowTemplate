@@ -1,4 +1,25 @@
+import java.nio.file.Files
+import java.nio.file.Path
+
 class Utils {
+    public static String jobby(Path launchDir) {
+        def logFile = launchDir.resolve(System.getenv('NXF_LOG_FILE') ?: '.nextflow.log')
+        if (!Files.isRegularFile(logFile)) {
+            return "Skipping jobby: Nextflow log not found at ${logFile}"
+        }
+
+        try {
+            def command = new ProcessBuilder('jobby', logFile.toString(), '--include-completed')
+                .directory(launchDir.toFile())
+                .inheritIO()
+                .start()
+            def status = command.waitFor()
+            return status == 0 ? null : "jobby exited with status ${status}"
+        } catch (IOException e) {
+            return "Could not run jobby: ${e.message}"
+        }
+    }
+
     // run spooker for the workflow
     public static String spooker(workflow) {
         def pipeline_name = "${workflow.manifest.name.tokenize('/')[-1]}"
