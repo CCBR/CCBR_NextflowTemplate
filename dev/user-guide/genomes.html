@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>genomes – TOOL_NAME</title>
+<title>Reference Genomes – TOOL_NAME</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -51,7 +51,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-356e3788949b85c898f2125d27f4e34b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-ab72b58575f041631e3032d6190cfb84.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-356e3788949b85c898f2125d27f4e34b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/quarto-contrib/version-selector-1.0.0-dev/version-selector.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -305,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/genomes.html">Reference Genomes</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -369,6 +369,18 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pipeline Parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/genomes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reference Genomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Troubleshooting</span></a>
   </div>
@@ -413,31 +425,38 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#genomes" id="toc-genomes" class="nav-link active" data-scroll-target="#genomes">Genomes</a>
   <ul class="collapse">
-  <li><a href="#supported-reference-genomes" id="toc-supported-reference-genomes" class="nav-link" data-scroll-target="#supported-reference-genomes">Supported reference genomes</a>
-  <ul class="collapse">
   <li><a href="#reference-genomes" id="toc-reference-genomes" class="nav-link" data-scroll-target="#reference-genomes">Reference Genomes</a></li>
   <li><a href="#spike-in-genomes" id="toc-spike-in-genomes" class="nav-link" data-scroll-target="#spike-in-genomes">Spike-in Genomes</a></li>
   </ul></li>
-  </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/genomes.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/genomes.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/genomes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/genomes.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/genomes.html">Reference Genomes</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Supported reference genomes</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
 
 
 <section id="genomes" class="level1">
 <h1>Genomes</h1>
-<!--
-This file is created by concatenating _genomes_tail.md and the auto-generated genomes list.
-Do not edit guide/genomes.md manually.
--->
-<section id="supported-reference-genomes" class="level2">
-<h2 class="anchored" data-anchor-id="supported-reference-genomes">Supported reference genomes</h2>
-<p>These genomes are available on biowulf.</p>
+<p>These genomes are available on Biowulf. The lists are generated from <a href="https://github.com/CCBR/TOOL_NAME/blob/main/conf/genomes.config"><code>conf/genomes.config</code></a>.</p>
 <section id="reference-genomes" class="level3">
 <h3 class="anchored" data-anchor-id="reference-genomes">Reference Genomes</h3>
 <p>These genomes can be passed to the <code>--genome</code> parameter.</p>
@@ -520,7 +539,6 @@ Do not edit guide/genomes.md manually.
 </ul>
 
 
-</section>
 </section>
 </section>
 </section>
@@ -1058,7 +1076,7 @@ Do not edit guide/genomes.md manually.
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/genomes.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/genomes.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/genomes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/genomes.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
@@ -1068,5 +1086,5 @@ Do not edit guide/genomes.md manually.
 
 
 
-<script src="../site_libs/quarto-contrib/version-selector-1.0.0-dev/version-selector.js"></script>
+<script src="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.js"></script>
 </body></html>

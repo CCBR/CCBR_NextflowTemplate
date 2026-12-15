@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>params – TOOL_NAME</title>
+<title>Pipeline Parameters – TOOL_NAME</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-356e3788949b85c898f2125d27f4e34b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-ab72b58575f041631e3032d6190cfb84.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-356e3788949b85c898f2125d27f4e34b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/quarto-contrib/version-selector-1.0.0-dev/version-selector.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -340,7 +340,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/params.html">Pipeline Parameters</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -404,6 +404,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/params.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Pipeline Parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/genomes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference Genomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Troubleshooting</span></a>
   </div>
@@ -446,19 +458,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-to-set-pipeline-parameters" id="toc-how-to-set-pipeline-parameters" class="nav-link active" data-scroll-target="#how-to-set-pipeline-parameters">How to set pipeline parameters</a></li>
-  <li><a href="#ccbrtool_name-pipeline-parameters" id="toc-ccbrtool_name-pipeline-parameters" class="nav-link" data-scroll-target="#ccbrtool_name-pipeline-parameters">CCBR/TOOL_NAME pipeline parameters</a>
+  <li><a href="#how-to-set-pipeline-parameters" id="toc-how-to-set-pipeline-parameters" class="nav-link active" data-scroll-target="#how-to-set-pipeline-parameters">How to set pipeline parameters</a>
   <ul class="collapse">
   <li><a href="#inputoutput-options" id="toc-inputoutput-options" class="nav-link" data-scroll-target="#inputoutput-options">Input/output options</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/params.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/params.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/params.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/params.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/params.html">Pipeline Parameters</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Parameter reference</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
 
 
 <section id="how-to-set-pipeline-parameters" class="level1">
@@ -476,23 +503,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You can then use these parameters with the <code>-params-file</code> option:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tool_name</span> run <span class="at">--output</span> /data/<span class="va">$USER</span>/tool_name_project <span class="dt">\</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-params-file</span> assets/params.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>View the full list of pipeline parameters below.</p>
-<!-- This doc is generated by: nf-core pipelines schema docs. Edit parameter descriptions in nextflow_schema.json -->
-</section>
-<section id="ccbrtool_name-pipeline-parameters" class="level1">
-<h1>CCBR/TOOL_NAME pipeline parameters</h1>
+<p>This reference is generated from <a href="https://github.com/CCBR/TOOL_NAME/blob/main/nextflow_schema.json"><code>nextflow_schema.json</code></a>. Edit parameter descriptions there.</p>
 <p>TODO one-line description of TOOL_NAME goes here</p>
-<section id="inputoutput-options" class="level2">
-<h2 class="anchored" data-anchor-id="inputoutput-options">Input/output options</h2>
+<section id="inputoutput-options" class="level3">
+<h3 class="anchored" data-anchor-id="inputoutput-options">Input/output options</h3>
 <p>Define where the pipeline should find input data and save output data.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 4%">
-<col style="width: 85%">
-<col style="width: 1%">
-<col style="width: 5%">
-<col style="width: 1%">
-<col style="width: 1%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -507,10 +530,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>input</code></td>
-<td>Path to comma-separated file containing information about the samples in the experiment. </td>
+<td>Path to comma-separated file containing information about the samples in the experiment. <details><summary>Help</summary><small>You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.</small></details></td>
 <td><code>string</code></td>
 <td></td>
-<td>True</td>
+<td>yes</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -525,23 +548,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>outputDir</code></td>
 <td></td>
 <td><code>string</code></td>
-<td>results</td>
+<td><code>results</code></td>
 <td></td>
-<td>True</td>
+<td>yes</td>
 </tr>
 <tr class="even">
 <td><code>tracedir</code></td>
 <td></td>
 <td><code>string</code></td>
-<td>${outputDir}/pipeline_info</td>
+<td><code>${outputDir}/pipeline_info</code></td>
 <td></td>
-<td>True</td>
+<td>yes</td>
 </tr>
 <tr class="odd">
 <td><code>publish_dir_mode</code></td>
-<td>How to publish files to the results directory. This parameter sets Nextflow’s workflow.output.mode configuration option. (accepted: <code>link</code>|<code>copy</code>|<code>move</code>|<code>copyNoFollow</code>|<code>rellink</code>|<code>symlink</code>)</td>
+<td>How to publish files to the results directory. This parameter sets Nextflow’s workflow.output.mode configuration option. (accepted: <code>link</code> | <code>copy</code> | <code>move</code> | <code>copyNoFollow</code> | <code>rellink</code> | <code>symlink</code>)</td>
 <td><code>string</code></td>
-<td>link</td>
+<td><code>link</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -1085,7 +1108,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/params.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/params.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/params.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/params.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
@@ -1095,5 +1118,5 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<script src="../site_libs/quarto-contrib/version-selector-1.0.0-dev/version-selector.js"></script>
+<script src="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.js"></script>
 </body></html>

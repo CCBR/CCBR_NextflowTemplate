@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/troubleshooting.html</loc>
-    <lastmod>2026-12-15T22:02:58.105Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/run.html</loc>
-    <lastmod>2026-12-15T22:02:58.105Z</lastmod>
-  </url>
-  <url>
     <loc>https://ccbr.github.io/TOOL_NAME/user-guide/params.html</loc>
-    <lastmod>2026-12-15T22:02:58.105Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/getting-started.html</loc>
-    <lastmod>2026-12-15T22:02:58.105Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/index.html</loc>
-    <lastmod>2026-12-15T22:02:58.104Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/contributing.html</loc>
-    <lastmod>2026-12-15T22:02:58.104Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/changelog.html</loc>
-    <lastmod>2026-12-15T22:02:58.104Z</lastmod>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/TOOL_NAME/contributors.html</loc>
-    <lastmod>2026-12-15T22:02:58.104Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/genomes.html</loc>
-    <lastmod>2026-12-15T22:02:58.104Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/output.html</loc>
-    <lastmod>2026-12-15T22:02:58.105Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/preparing-files.html</loc>
-    <lastmod>2026-12-15T22:02:58.105Z</lastmod>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/TOOL_NAME/user-guide/test-info.html</loc>
-    <lastmod>2026-12-15T22:02:58.105Z</lastmod>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/preparing-files.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/getting-started.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/contributing.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/changelog.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/index.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/output.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/run.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/troubleshooting.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ccbr.github.io/TOOL_NAME/user-guide/genomes.html</loc>
+    <lastmod>2026-12-15T22:08:56.789Z</lastmod>
   </url>
 </urlset>

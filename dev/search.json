@@ -1,137 +1,123 @@
 [
   {
-    "objectID": "user-guide/troubleshooting.html",
-    "href": "user-guide/troubleshooting.html",
-    "title": "Troubleshooting",
-    "section": "",
-    "text": "This should include basic information on how to troubleshoot the pipeline. It should also include the main pipeliner developers contact information for users to utilize, as needed.",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "Troubleshooting"
-    ]
-  },
-  {
-    "objectID": "user-guide/troubleshooting.html#email",
-    "href": "user-guide/troubleshooting.html#email",
-    "title": "Troubleshooting",
-    "section": "1.1 Email",
-    "text": "1.1 Email\nCheck your email for an email regarding pipeline failure. You will receive an email from slurm@biowulf.nih.gov with the subject: Slurm Job_id=[#] Name=CARLISLE Failed, Run time [time], FAILED, ExitCode 1",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "Troubleshooting"
-    ]
-  },
-  {
-    "objectID": "user-guide/troubleshooting.html#review-the-log-files",
-    "href": "user-guide/troubleshooting.html#review-the-log-files",
-    "title": "Troubleshooting",
-    "section": "1.2 Review the log files",
-    "text": "1.2 Review the log files\nReview the logs in two ways:\n\nReview the master slurm file: This file will be found in the /path/to/results/dir/ and titled slurm-[jobid].out. Reviewing this file will tell you what rule errored, and for any local SLURM jobs, provide error details\nReview the individual rule log files: After reviewing the master slurm-file, review the specific rules that failed within the /path/to/results/dir/logs/. Each rule will include a .err and .out file, with the following formatting: {rulename}.{masterjobID}.{individualruleID}.{wildcards from the rule}.{out or err}",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "Troubleshooting"
-    ]
-  },
-  {
-    "objectID": "user-guide/troubleshooting.html#restart-the-run",
-    "href": "user-guide/troubleshooting.html#restart-the-run",
-    "title": "Troubleshooting",
-    "section": "1.3 Restart the run",
-    "text": "1.3 Restart the run\nAfter addressing the issue, unlock the output directory, perform another dry-run and check the status of the pipeline, then resubmit to the cluster.\n#unlock dir\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=unlock --workdir=/path/to/output/dir\n\n#perform dry-run\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdir=/path/to/output/dir\n\n#submit to cluster\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "Troubleshooting"
-    ]
-  },
-  {
-    "objectID": "user-guide/troubleshooting.html#contact-information",
-    "href": "user-guide/troubleshooting.html#contact-information",
-    "title": "Troubleshooting",
-    "section": "1.4 Contact information",
-    "text": "1.4 Contact information\nIf after troubleshooting, the error cannot be resolved, or if a bug is found, please create an issue and send and email to Samantha Chill.",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "Troubleshooting"
-    ]
-  },
-  {
-    "objectID": "user-guide/run.html",
-    "href": "user-guide/run.html",
-    "title": "3. Running the Pipeline",
-    "section": "",
-    "text": "This should include all information about the various run commands provided within the pipeline.",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "3. Running the Pipeline"
-    ]
-  },
-  {
-    "objectID": "user-guide/run.html#pipeline-overview",
-    "href": "user-guide/run.html#pipeline-overview",
-    "title": "3. Running the Pipeline",
-    "section": "3.1 Pipeline Overview",
-    "text": "3.1 Pipeline Overview\nThe Snakemake workflow has a multiple options:\nUsage: bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle -m/--runmode=&lt;RUNMODE&gt; -w/--workdir=&lt;WORKDIR&gt;\n1.  RUNMODE: [Type: String] Valid options:\n    *) init : initialize workdir\n    *) run : run with slurm\n    *) reset : DELETE workdir dir and re-init it\n    *) dryrun : dry run snakemake to generate DAG\n    *) unlock : unlock workdir if locked by snakemake\n    *) runlocal : run without submitting to sbatch\n    *) testrun: run on cluster with included test dataset\n2.  WORKDIR: [Type: String]: Absolute or relative path to the output folder with write permissions.",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "3. Running the Pipeline"
-    ]
-  },
-  {
-    "objectID": "user-guide/run.html#commands-explained",
-    "href": "user-guide/run.html#commands-explained",
-    "title": "3. Running the Pipeline",
-    "section": "3.2 Commands explained",
-    "text": "3.2 Commands explained\nThe following explains each of the command options:\n\nPreparation Commands\n\ninit (REQUIRED): This must be performed before any Snakemake run (dry, local, cluster) can be performed. This will copy the necessary config, manifest and Snakefiles needed to run the pipeline to the provided output directory.\ndryrun (OPTIONAL): This is an optional step, to be performed before any Snakemake run (local, cluster). This will check for errors within the pipeline, and ensure that you have read/write access to the files needed to run the full pipeline.\n\nProcessing Commands\n\nlocal: This will run the pipeline on a local node. NOTE: This should only be performed on an interactive node.\nrun: This will submit a master job to the cluster, and subsequent sub-jobs as needed to complete the workflow. An email will be sent when the pipeline begins, if there are any errors, and when it completes.\n\nOther Commands (All optional)\n\nunlock: This will unlock the pipeline if an error caused it to stop in the middle of a run.\ntestrun: This will run a test of the pipeline with test data\n\n\nTo run any of these commands, follow the the syntax:\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=COMMAND --workdir=/path/to/output/dir",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "3. Running the Pipeline"
-    ]
-  },
-  {
-    "objectID": "user-guide/run.html#typical-workflow",
-    "href": "user-guide/run.html#typical-workflow",
-    "title": "3. Running the Pipeline",
-    "section": "3.3 Typical Workflow",
-    "text": "3.3 Typical Workflow\nA typical command workflow, running on the cluster, is as follows:\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=init --workdir=/path/to/output/dir\n\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdir=/path/to/output/dir\n\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "3. Running the Pipeline"
-    ]
-  },
-  {
-    "objectID": "user-guide/run.html#slurm-job-summary",
-    "href": "user-guide/run.html#slurm-job-summary",
-    "title": "3. Running the Pipeline",
-    "section": "Slurm job summary",
-    "text": "Slurm job summary\ntool_name run --mode slurm returns as soon as it submits the batch job. When that batch job finishes, the end of its log, log/slurm_&lt;job_id&gt;.log in the launch directory, has a jobby summary of every Slurm task recorded in .nextflow.log. The summary runs after Nextflow exits, so tasks that were cancelled because the workflow failed show their final state. A jobby failure does not change the batch job’s exit status.\njobby is installed with ccbr_tools and must be on the batch job’s PATH. To regenerate the summary after the run, use jobby .nextflow.log --include-completed from the launch directory, or pass the log path set by NXF_LOG_FILE if you customized it.",
-    "crumbs": [
-      "Home",
-      "Usage",
-      "3. Running the Pipeline"
-    ]
-  },
-  {
     "objectID": "user-guide/params.html",
     "href": "user-guide/params.html",
-    "title": "How to set pipeline parameters",
+    "title": "Parameter reference",
     "section": "",
-    "text": "Any parameter can be set via the CLI using two hyphens (--) followed by the parameter name and value. For example:\ntool_name run --output /data/$USER/tool_name_project \\\n    --input assets/samplesheet_hg38.csv \\\n    --contrasts assets/contrasts_hg38.csv \\\n    --genome hg38\nAlternatively, you can create a YAML file with the parameters you want to set. This is useful for managing multiple parameters or for sharing configurations with others. Here’s an example YAML file with some common parameters:\nassets/params.yml\ninput: './assets/samplesheet_hg38.csv'\ncontrasts: './assets/contrasts_hg38.csv'\ngenome: hg38\nYou can then use these parameters with the -params-file option:\ntool_name run --output /data/$USER/tool_name_project \\\n    -params-file assets/params.yml\nView the full list of pipeline parameters below."
+    "text": "How to set pipeline parameters\nAny parameter can be set via the CLI using two hyphens (--) followed by the parameter name and value. For example:\ntool_name run --output /data/$USER/tool_name_project \\\n    --input assets/samplesheet_hg38.csv \\\n    --contrasts assets/contrasts_hg38.csv \\\n    --genome hg38\nAlternatively, you can create a YAML file with the parameters you want to set. This is useful for managing multiple parameters or for sharing configurations with others. Here’s an example YAML file with some common parameters:\nassets/params.yml\ninput: './assets/samplesheet_hg38.csv'\ncontrasts: './assets/contrasts_hg38.csv'\ngenome: hg38\nYou can then use these parameters with the -params-file option:\ntool_name run --output /data/$USER/tool_name_project \\\n    -params-file assets/params.yml\nThis reference is generated from nextflow_schema.json. Edit parameter descriptions there.\nTODO one-line description of TOOL_NAME goes here\n\nInput/output options\nDefine where the pipeline should find input data and save output data.\n\n\n\n\n\n\n\n\n\n\n\nParameter\nDescription\nType\nDefault\nRequired\nHidden\n\n\n\n\ninput\nPath to comma-separated file containing information about the samples in the experiment. HelpYou will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.\nstring\n\nyes\n\n\n\ngenome\nReference genome (e.g. hg38, mm10). This can be a genome in conf/genomes.config, or see ‘Custom genome options’ to build a custom reference from a fasta & gtf file.\nstring\n\n\n\n\n\noutputDir\n\nstring\nresults\n\nyes\n\n\ntracedir\n\nstring\n${outputDir}/pipeline_info\n\nyes\n\n\npublish_dir_mode\nHow to publish files to the results directory. This parameter sets Nextflow’s workflow.output.mode configuration option. (accepted: link | copy | move | copyNoFollow | rellink | symlink)\nstring\nlink",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "Pipeline Parameters"
+    ]
   },
   {
-    "objectID": "user-guide/params.html#inputoutput-options",
-    "href": "user-guide/params.html#inputoutput-options",
-    "title": "How to set pipeline parameters",
-    "section": "Input/output options",
-    "text": "Input/output options\nDefine where the pipeline should find input data and save output data.\n\n\n\n\n\n\n\n\n\n\n\nParameter\nDescription\nType\nDefault\nRequired\nHidden\n\n\n\n\ninput\nPath to comma-separated file containing information about the samples in the experiment. \nstring\n\nTrue\n\n\n\ngenome\nReference genome (e.g. hg38, mm10). This can be a genome in conf/genomes.config, or see ‘Custom genome options’ to build a custom reference from a fasta & gtf file.\nstring\n\n\n\n\n\noutputDir\n\nstring\nresults\n\nTrue\n\n\ntracedir\n\nstring\n${outputDir}/pipeline_info\n\nTrue\n\n\npublish_dir_mode\nHow to publish files to the results directory. This parameter sets Nextflow’s workflow.output.mode configuration option. (accepted: link|copy|move|copyNoFollow|rellink|symlink)\nstring\nlink"
+    "objectID": "contributors.html",
+    "href": "contributors.html",
+    "title": "Contributors",
+    "section": "",
+    "text": "Contributors\n\n\n\n\n\n\nKelly Sovacool, PhD\n\n\n\n\n\n\n\nAlec Silver\n\n\n\n\n\n\n\nSamantha\n\n\n\n\n\nView the contributors graph on GitHub for more details.",
+    "crumbs": [
+      "Home",
+      "FAQ",
+      "Contributors"
+    ]
+  },
+  {
+    "objectID": "user-guide/test-info.html",
+    "href": "user-guide/test-info.html",
+    "title": "5. Pipeline Tutorial",
+    "section": "",
+    "text": "This should walk the user through the steps of running the pipeline using test data",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "5. Running Test Data"
+    ]
+  },
+  {
+    "objectID": "user-guide/test-info.html#getting-started",
+    "href": "user-guide/test-info.html#getting-started",
+    "title": "5. Pipeline Tutorial",
+    "section": "5.1 Getting Started",
+    "text": "5.1 Getting Started\nReview the information on the Getting Started for a complete overview the pipeline. The tutorial below will use test data available on NIH Biowulf HPC only. All example code will assume you are running v1.0 of the pipeline, using test data available on GitHub.\nA. Change working directory to the CARLISLE repository\nB. Initialize Pipeline\nbash ./path/to/dir/carlisle --runmode=init --workdir=/path/to/output/dir",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "5. Running Test Data"
+    ]
+  },
+  {
+    "objectID": "user-guide/test-info.html#about-the-test-data",
+    "href": "user-guide/test-info.html#about-the-test-data",
+    "title": "5. Pipeline Tutorial",
+    "section": "5.2 About the test data",
+    "text": "5.2 About the test data\nThis test data consists of sub-sampled inputs, consisting of two pairs of two replicate samples and one control. The reference to be used is hg38.",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "5. Running Test Data"
+    ]
+  },
+  {
+    "objectID": "user-guide/test-info.html#submit-the-test-data",
+    "href": "user-guide/test-info.html#submit-the-test-data",
+    "title": "5. Pipeline Tutorial",
+    "section": "5.3 Submit the test data",
+    "text": "5.3 Submit the test data\nTest data is included in the .test directory as well as the config directory.\nA Run the test command to prepare the data, perform a dry-run and submit to the cluster\nbash ./path/to/dir/carlisle --runmode=testrun --workdir=/path/to/output/dir\n\n\nAn expected output for the testrun is as follows:\n\nJob stats:\njob                              count    min threads    max threads\n-----------------------------  -------  -------------  -------------\nDESeq                                  24              1              1\nalign                                   9             56             56\nalignstats                              9              2              2\nall                                     1              1              1\nbam2bg                                  9              4              4\ncreate_contrast_data_files             24              1              1\ncreate_contrast_peakcaller_files       12              1              1\ncreate_reference                        1             32             32\ncreate_replicate_sample_table           1              1              1\ndiffbb                                 24              1              1\nfilter                                 18              2              2\nfindMotif                              96              6              6\ngather_alignstats                       1              1              1\ngo_enrichment                          12              1              1\ngopeaks_broad                          16              2              2\ngopeaks_narrow                         16              2              2\nmacs2_broad                            16              2              2\nmacs2_narrow                           16              2              2\nmake_counts_matrix                     24              1              1\nmultiqc                                 2              1              1\nqc_fastqc                               9              1              1\nrose                                   96              2              2\nseacr_relaxed                          16              2              2\nseacr_stringent                        16              2              2\nspikein_assessment                      1              1              1\ntrim                                    9             56             56\ntotal                                 478              1             56",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "5. Running Test Data"
+    ]
+  },
+  {
+    "objectID": "user-guide/test-info.html#review-outputs",
+    "href": "user-guide/test-info.html#review-outputs",
+    "title": "5. Pipeline Tutorial",
+    "section": "5.4 Review outputs",
+    "text": "5.4 Review outputs\nReview the expected outputs on the Output page. If there are errors, review and performing stesp described on the Troubleshooting page as needed.",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "5. Running Test Data"
+    ]
+  },
+  {
+    "objectID": "user-guide/preparing-files.html",
+    "href": "user-guide/preparing-files.html",
+    "title": "2. Preparing Files",
+    "section": "",
+    "text": "This should describe any input files needed, including config files, manifest files, and sample files. An example is provided below.",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "2. Preparing Files"
+    ]
+  },
+  {
+    "objectID": "user-guide/preparing-files.html#configs",
+    "href": "user-guide/preparing-files.html#configs",
+    "title": "2. Preparing Files",
+    "section": "2.1 Configs",
+    "text": "2.1 Configs\nThe configuration files control parameters and software of the pipeline. These files are listed below:\n\nconfig/config.yaml\nresources/cluster.yaml\nresources/tools.yaml\n\n\n2.1.1 Cluster Config\nThe cluster configuration file dictates the resources to be used during submission to Biowulf HPC. There are two different ways to control these parameters - first, to control the default settings, and second, to create or edit individual rules. These parameters should be edited with caution, after significant testing.\n\n\n2.1.2 Tools Config\nThe tools configuration file dictates the version of each software or program that is being used in the pipeline.\n\n\n2.1.3 Config YAML\nThere are several groups of parameters that are editable for the user to control the various aspects of the pipeline. These are :\n\nFolders and Paths\n\nThese parameters will include the input and output files of the pipeline, as well as list all manifest names.\n\nUser parameters\n\nThese parameters will control the pipeline features. These include thresholds and whether to perform processes.\n\nReferences\n\nThese parameters will control the location of index files, spike-in references, adaptors and species calling information.\n\n\n\n2.1.3.1 User Parameters\n\n2.1.3.1.1 Duplication Status\nUsers can select duplicated peaks (dedup) or non-deduplicated peaks (no_dedup) through the user parameter.\ndupstatus: \"dedup, no_dedup\"\n\n\n2.1.3.1.2 Macs2 additional option\nMACS2 can be run with or without the control. adding a control will increase peak specificity Selecting “Y” for the macs2_control will run the paired control sample provided in the sample manifest\n\n\n\n2.1.3.2 References\nAdditional reference files may be added to the pipeline, if other species were to be used.\nThe absolute file paths which must be included are:\n\nfa: “/path/to/species.fa”\nblacklist: “/path/to/blacklistbed/species.bed”\n\nThe following information must be included:\n\nregions: “list of regions to be included; IE chr1 chr2 chr3”\nmacs2_g: “macs2 genome shorthand; IE mm IE hs”",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "2. Preparing Files"
+    ]
+  },
+  {
+    "objectID": "user-guide/preparing-files.html#preparing-manifests",
+    "href": "user-guide/preparing-files.html#preparing-manifests",
+    "title": "2. Preparing Files",
+    "section": "2.2 Preparing Manifests",
+    "text": "2.2 Preparing Manifests\nThere are two manifests, one which required for all pipelines and one that is only required if running a differential analysis. These files describe information on the samples and desired contrasts. The paths of these files are defined in the snakemake_config.yaml file. These files are:\n\nsamplemanifest\ncontrasts\n\n\n2.2.1 Samples Manifest (REQUIRED)\nThis manifest will include information to sample level information. It includes the following column headers:\n\nsampleName: the sample name WITHOUT replicate number (IE “SAMPLE”)\nreplicateNumber: the sample replicate number (IE “1”)\nisControl: whether the sample should be identified as a control (IE “Y”)\ncontrolName: the name of the control to use for this sample (IE “CONTROL”)\ncontrolReplicateNumber: the replicate number of the control to use for this sample (IE “1”)\npath_to_R1: the full path to R1 fastq file (IE “/path/to/sample1.R1.fastq”)\npath_to_R2: the full path to R1 fastq file (IE “/path/to/sample2.R2.fastq”)\n\nAn example sampleManifest file is shown below:\n\n\n\n\n\n\n\n\n\n\n\n\nsampleName\nreplicateNumber\nisControl\ncontrolName\ncontrolReplicateNumber\npath_to_R1\npath_to_R2\n\n\n\n\n53_H3K4me3\n1\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/53_H3K4me3_1.R1.fastq.gz\nPIPELINE_HOME/.test/53_H3K4me3_1.R2.fastq.gz\n\n\n53_H3K4me3\n2\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/53_H3K4me3_2.R1.fastq.gz\nPIPELINE_HOME/.test/53_H3K4me3_2.R2.fastq.gz\n\n\nHN6_H3K4me3\n1\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/HN6_H3K4me3_1.R1.fastq.gz\nPIPELINE_HOME/.test/HN6_H3K4me3_1.R2.fastq.gz\n\n\nHN6_H3K4me3\n2\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/HN6_H3K4me3_2.R1.fastq.gz\nPIPELINE_HOME/.test/HN6_H3K4me3_2.R2.fastq.gz\n\n\nHN6_IgG_rabbit_negative_control\n1\nY\n-\n-\nPIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R1.fastq.gz\nPIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R2.fastq.gz",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "2. Preparing Files"
+    ]
   },
   {
     "objectID": "user-guide/getting-started.html",
@@ -203,72 +189,6 @@
       "Home",
       "Usage",
       "1. Getting Started"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Nextflow Template ",
-    "section": "",
-    "text": "CCBR template for creating Nextflow pipelines \n\n \nSee the website for detailed information, documentation, and examples: https://ccbr.github.io/TOOL_NAME/\n\n\n\nCreate a new repository from this template using either of these options:\n\nThe GitHub web interface: Click “Use this template” and “Create a new repository”, then choose an owner (e.g. CCBR or another organization) and the repository name as the new tool’s name.\nThe GitHub command line interface: Replace OWNER/TOOL_NAME with your organization (e.g. CCBR) and the actual tool name.\ngh repo create OWNER/TOOL_NAME \\\n   --description \"One-line description of your tool\" \\\n   --public \\\n   --template CCBR/CCBR_NextflowTemplate \\\n   --confirm\n\nRead and follow the contributing guidelines in .github/CONTRIBUTING.md. Be sure to install pre-commit and its hooks before making any commits.\nChange all instances of TOOL_NAME and tool_name throughout the repo with the actual tool name. Replace TOOL_NAME with the all-caps version (refers to the GitHub repo name) and tool_name with the lowercase version (refers to the command-line interface). Places include:\n\n.github/CONTRIBUTING.md\n.github/ISSUE_TEMPLATE/bug_report.yml\n.github/ISSUE_TEMPLATE/config.yml\n.github/workflows/build.yml\nbin/tool_name\nCHANGELOG.md\nCITATION.cff\nREADME.md\nmain.nf\ndocs/_quarto.yml\nnextflow.config\npyproject.toml\nsrc/__main__.py\nEdit pyproject.toml and nextflow.config with correct metadata for your tool. You will likely need to change:\n\nauthor names and emails\ndependencies\nproject URLs\n\nWrite your nextflow workflow.\n\nWhere possible, reuse existing modules and subworklows from CCBR/nf-modules1. Also consider contributing new modules & subworkflows to that repository!\n\nWrite your documentation in docs/ and enable GitHub Pages.\n\nIn settings, go to General &gt; Pages and select the gh-pages branch. Quarto will render your site (with quarto-version-selector for versioned docs) under the gh-pages branch, and GitHub Pages will make it available at https://OWNER.github.io/TOOL_NAME.\n\nEdit the README:\n\nChange the title and description.\nDelete the section Using this template.\n\nYou can look for instances of TOOL_NAME in case you missed any with grep:\ngrep -ir \"TOOL_NAME\" .\nIf your repo is not part of CCBR, you will also want to look for instances of “CCBR” and “CCR Collaborative Bioinformatics Resource” and replace them with your organization.\ngrep -ir \"CCBR\\|CCR\" .\n\nFor an example of this template in action, see the CHAMPAGNE repo. For a list of all repositories that were created from this template, see this GitHub search.\n\n\n\nThis workflow requires Nextflow 25.10.0 or later.\nInstall the tool in edit mode:\npip3 install -e .\nView CLI options:\ntool_name --help\nNavigate to your project directory and initialize required config files:\ntool_name init\nRun the example:\ntool_name run --input assets/samplesheet.csv --mode local\nSee the output guide for the files written under results/.\n\n\n\ndag\n\n\n\n\n\nCome across a bug? Open an issue and include a minimal reproducible example.\nHave a question? Ask it in discussions.\nWant to contribute to this project? Check out the contributing guidelines.\n\n\n\nThis repo was originally generated from the CCBR Nextflow Template. The template takes inspiration from nektool2 and the nf-core template. If you plan to contribute your pipeline to nf-core, don’t use this template – instead follow nf-core’s instructions3.",
-    "crumbs": [
-      "Home",
-      "Background"
-    ]
-  },
-  {
-    "objectID": "index.html#using-this-template",
-    "href": "index.html#using-this-template",
-    "title": "Nextflow Template ",
-    "section": "",
-    "text": "Create a new repository from this template using either of these options:\n\nThe GitHub web interface: Click “Use this template” and “Create a new repository”, then choose an owner (e.g. CCBR or another organization) and the repository name as the new tool’s name.\nThe GitHub command line interface: Replace OWNER/TOOL_NAME with your organization (e.g. CCBR) and the actual tool name.\ngh repo create OWNER/TOOL_NAME \\\n   --description \"One-line description of your tool\" \\\n   --public \\\n   --template CCBR/CCBR_NextflowTemplate \\\n   --confirm\n\nRead and follow the contributing guidelines in .github/CONTRIBUTING.md. Be sure to install pre-commit and its hooks before making any commits.\nChange all instances of TOOL_NAME and tool_name throughout the repo with the actual tool name. Replace TOOL_NAME with the all-caps version (refers to the GitHub repo name) and tool_name with the lowercase version (refers to the command-line interface). Places include:\n\n.github/CONTRIBUTING.md\n.github/ISSUE_TEMPLATE/bug_report.yml\n.github/ISSUE_TEMPLATE/config.yml\n.github/workflows/build.yml\nbin/tool_name\nCHANGELOG.md\nCITATION.cff\nREADME.md\nmain.nf\ndocs/_quarto.yml\nnextflow.config\npyproject.toml\nsrc/__main__.py\nEdit pyproject.toml and nextflow.config with correct metadata for your tool. You will likely need to change:\n\nauthor names and emails\ndependencies\nproject URLs\n\nWrite your nextflow workflow.\n\nWhere possible, reuse existing modules and subworklows from CCBR/nf-modules1. Also consider contributing new modules & subworkflows to that repository!\n\nWrite your documentation in docs/ and enable GitHub Pages.\n\nIn settings, go to General &gt; Pages and select the gh-pages branch. Quarto will render your site (with quarto-version-selector for versioned docs) under the gh-pages branch, and GitHub Pages will make it available at https://OWNER.github.io/TOOL_NAME.\n\nEdit the README:\n\nChange the title and description.\nDelete the section Using this template.\n\nYou can look for instances of TOOL_NAME in case you missed any with grep:\ngrep -ir \"TOOL_NAME\" .\nIf your repo is not part of CCBR, you will also want to look for instances of “CCBR” and “CCR Collaborative Bioinformatics Resource” and replace them with your organization.\ngrep -ir \"CCBR\\|CCR\" .\n\nFor an example of this template in action, see the CHAMPAGNE repo. For a list of all repositories that were created from this template, see this GitHub search.",
-    "crumbs": [
-      "Home",
-      "Background"
-    ]
-  },
-  {
-    "objectID": "index.html#usage",
-    "href": "index.html#usage",
-    "title": "Nextflow Template ",
-    "section": "",
-    "text": "This workflow requires Nextflow 25.10.0 or later.\nInstall the tool in edit mode:\npip3 install -e .\nView CLI options:\ntool_name --help\nNavigate to your project directory and initialize required config files:\ntool_name init\nRun the example:\ntool_name run --input assets/samplesheet.csv --mode local\nSee the output guide for the files written under results/.\n\n\n\ndag",
-    "crumbs": [
-      "Home",
-      "Background"
-    ]
-  },
-  {
-    "objectID": "index.html#help-contributing",
-    "href": "index.html#help-contributing",
-    "title": "Nextflow Template ",
-    "section": "",
-    "text": "Come across a bug? Open an issue and include a minimal reproducible example.\nHave a question? Ask it in discussions.\nWant to contribute to this project? Check out the contributing guidelines.",
-    "crumbs": [
-      "Home",
-      "Background"
-    ]
-  },
-  {
-    "objectID": "index.html#references",
-    "href": "index.html#references",
-    "title": "Nextflow Template ",
-    "section": "",
-    "text": "This repo was originally generated from the CCBR Nextflow Template. The template takes inspiration from nektool2 and the nf-core template. If you plan to contribute your pipeline to nf-core, don’t use this template – instead follow nf-core’s instructions3.",
-    "crumbs": [
-      "Home",
-      "Background"
-    ]
-  },
-  {
-    "objectID": "index.html#footnotes",
-    "href": "index.html#footnotes",
-    "title": "Nextflow Template ",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nSee also our reusable modules and subworkflows for CCBR nextflow pipelines: https://github.com/CCBR/nf-modules↩︎\nnektool https://github.com/beardymcjohnface/nektool↩︎\ninstructions for nf-core pipelines https://nf-co.re/docs/contributing/tutorials/creating_with_nf_core↩︎",
-    "crumbs": [
-      "Home",
-      "Background"
     ]
   },
   {
@@ -353,30 +273,70 @@
     ]
   },
   {
-    "objectID": "contributors.html",
-    "href": "contributors.html",
-    "title": "Contributors",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Nextflow Template ",
     "section": "",
-    "text": "Contributors\n\n\n\n\n\n\n\n\nKelly Sovacool, PhD\nAlec Silver\nSamantha\n\n\n\nView the contributors graph on GitHub for more details.",
+    "text": "CCBR template for creating Nextflow pipelines \n\n \nSee the website for detailed information, documentation, and examples: https://ccbr.github.io/TOOL_NAME/\n\n\n\nCreate a new repository from this template using either of these options:\n\nThe GitHub web interface: Click “Use this template” and “Create a new repository”, then choose an owner (e.g. CCBR or another organization) and the repository name as the new tool’s name.\nThe GitHub command line interface: Replace OWNER/TOOL_NAME with your organization (e.g. CCBR) and the actual tool name.\ngh repo create OWNER/TOOL_NAME \\\n   --description \"One-line description of your tool\" \\\n   --public \\\n   --template CCBR/CCBR_NextflowTemplate \\\n   --confirm\n\nRead and follow the contributing guidelines in .github/CONTRIBUTING.md. Be sure to install pre-commit and its hooks before making any commits.\nChange all instances of TOOL_NAME and tool_name throughout the repo with the actual tool name. Replace TOOL_NAME with the all-caps version (refers to the GitHub repo name) and tool_name with the lowercase version (refers to the command-line interface). Places include:\n\n.github/CONTRIBUTING.md\n.github/ISSUE_TEMPLATE/bug_report.yml\n.github/ISSUE_TEMPLATE/config.yml\n.github/workflows/build.yml\nbin/tool_name\nCHANGELOG.md\nCITATION.cff\nREADME.md\nmain.nf\ndocs/_quarto.yml\nnextflow.config\npyproject.toml\nsrc/__main__.py\nEdit pyproject.toml and nextflow.config with correct metadata for your tool. You will likely need to change:\n\nauthor names and emails\ndependencies\nproject URLs\n\nWrite your nextflow workflow.\n\nWhere possible, reuse existing modules and subworklows from CCBR/nf-modules1. Also consider contributing new modules & subworkflows to that repository!\n\nWrite your documentation in docs/ and enable GitHub Pages.\n\nIn settings, go to General &gt; Pages and select the gh-pages branch. Quarto will render your site (with quarto-version-selector for versioned docs) under the gh-pages branch, and GitHub Pages will make it available at https://OWNER.github.io/TOOL_NAME.\n\nEdit the README:\n\nChange the title and description.\nDelete the section Using this template.\n\nYou can look for instances of TOOL_NAME in case you missed any with grep:\ngrep -ir \"TOOL_NAME\" .\nIf your repo is not part of CCBR, you will also want to look for instances of “CCBR” and “CCR Collaborative Bioinformatics Resource” and replace them with your organization.\ngrep -ir \"CCBR\\|CCR\" .\n\nFor an example of this template in action, see the CHAMPAGNE repo. For a list of all repositories that were created from this template, see this GitHub search.\n\n\n\nThis workflow requires Nextflow 25.10.0 or later.\nInstall the tool in edit mode:\npip3 install -e .\nView CLI options:\ntool_name --help\nNavigate to your project directory and initialize required config files:\ntool_name init\nRun the example:\ntool_name run --input assets/samplesheet.csv --mode local\nSee the output guide for the files written under results/.\n\n\n\ndag\n\n\n\n\n\nCome across a bug? Open an issue and include a minimal reproducible example.\nHave a question? Ask it in discussions.\nWant to contribute to this project? Check out the contributing guidelines.\n\n\n\nThis repo was originally generated from the CCBR Nextflow Template. The template takes inspiration from nektool2 and the nf-core template. If you plan to contribute your pipeline to nf-core, don’t use this template – instead follow nf-core’s instructions3.",
     "crumbs": [
       "Home",
-      "FAQ",
-      "Contributors"
+      "Background"
     ]
   },
   {
-    "objectID": "user-guide/genomes.html",
-    "href": "user-guide/genomes.html",
-    "title": "Genomes",
+    "objectID": "index.html#using-this-template",
+    "href": "index.html#using-this-template",
+    "title": "Nextflow Template ",
     "section": "",
-    "text": "These genomes are available on biowulf.\n\n\nThese genomes can be passed to the --genome parameter.\n\n\n\nspecies: Homo sapiens\nfasta: ${params.index_dir}/hg38_basic/hg38_basic.fa\ngenes_gtf: ${params.index_dir}/hg38_basic/genes.gtf\nblacklist_index: ${params.index_dir}/hg38_basic/indexes/blacklist/hg38.blacklist_v3.chrM.chr_rDNA.*\nreference_index: ${params.index_dir}/hg38_basic/bwa_index/hg38*\nchromosomes_dir: ${params.index_dir}/hg38_basic/Chromsomes/\nchrom_sizes: ${params.index_dir}/hg38_basic/indexes/hg38.fa.sizes\ngene_info: ${params.index_dir}/hg38_basic/geneinfo.bed\neffective_genome_size: 2700000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_HUMAN_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Hsapiens.UCSC.hg38.knownGene\nbioc_annot: org.Hs.eg.db\n\n\n\n\n\nspecies: Homo sapiens\nfasta: ${params.index_dir}/hg19_basic/hg19.fa\ngenes_gtf: ${params.index_dir}/hg19_basic/genes.gtf\nblacklist_index: ${params.index_dir}/hg19_basic/indexes/blacklist/hg19.blacklist.*\nreference_index: ${params.index_dir}/hg19_basic/bwa_index/hg19.*\nchromosomes_dir: ${params.index_dir}/hg19_basic/Chromosomes\nchrom_sizes: ${params.index_dir}/hg19_basic/Chromosomes/chrom.sizes\ngene_info: ${params.index_dir}/hg19_basic/geneinfo.bed\neffective_genome_size: 2700000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_HUMAN_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Hsapiens.UCSC.hg38.knownGene\nbioc_annot: org.Hs.eg.db\n\n\n\n\n\nspecies: Mus musculus\nfasta: ${params.index_dir}/mm10_basic/mm10_basic.fa\ngenes_gtf: ${params.index_dir}/mm10_basic/genes.gtf\nblacklist_index: ${params.index_dir}/mm10_basic/indexes/blacklist/mm10.blacklist.chrM.chr_rDNA.*\nreference_index: ${params.index_dir}/mm10_basic/indexes/reference/mm10*\nchromosomes_dir: ${params.index_dir}/mm10_basic/Chromsomes/\nchrom_sizes: ${params.index_dir}/mm10_basic/indexes/mm10.fa.sizes\ngene_info: ${params.index_dir}/mm10_basic/geneinfo.bed\neffective_genome_size: 2400000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_MOUSE_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Mmusculus.UCSC.mm10.knownGene\nbioc_annot: org.Mmu.eg.db\n\n\n\n\n\nThese genomes can be passed to the --spike_genome parameter.\n\n\n\nspecies: Drosophila melanogaster\nfasta: ${params.index_dir}/dmelr6.32/indexes/dmelr6.32.fa\nreference_index: ${params.index_dir}/dmelr6.32/indexes/bwa/Drosophila_melanogaster.*\nblacklist_index: ${params.index_dir}/dmelr6.32/indexes/blacklist/dmelr6.32.blacklist.*\nblacklist_bed: ${params.index_dir}/dmelr6.32/indexes/dm6-blacklist.v2.no_chr.bed.gz\neffective_genome_size: 142573017\nchrom_sizes: ${params.index_dir}/dmelr6.32/chrom_dmelr6.28.sizes\n\n\n\n\n\nspecies: Escherichia coli K-12\nfasta: ${params.index_dir}/ecoli_k12/indexes/ecoli_k12.fa\nreference_index: ${params.index_dir}/ecoli_k12/indexes/ecoli_k12.*\nblacklist_bed: NO_FILE\neffective_genome_size: 4641652\nchrom_sizes: ${params.index_dir}/ecoli_k12/Chromosomes/chrom.sizes"
+    "text": "Create a new repository from this template using either of these options:\n\nThe GitHub web interface: Click “Use this template” and “Create a new repository”, then choose an owner (e.g. CCBR or another organization) and the repository name as the new tool’s name.\nThe GitHub command line interface: Replace OWNER/TOOL_NAME with your organization (e.g. CCBR) and the actual tool name.\ngh repo create OWNER/TOOL_NAME \\\n   --description \"One-line description of your tool\" \\\n   --public \\\n   --template CCBR/CCBR_NextflowTemplate \\\n   --confirm\n\nRead and follow the contributing guidelines in .github/CONTRIBUTING.md. Be sure to install pre-commit and its hooks before making any commits.\nChange all instances of TOOL_NAME and tool_name throughout the repo with the actual tool name. Replace TOOL_NAME with the all-caps version (refers to the GitHub repo name) and tool_name with the lowercase version (refers to the command-line interface). Places include:\n\n.github/CONTRIBUTING.md\n.github/ISSUE_TEMPLATE/bug_report.yml\n.github/ISSUE_TEMPLATE/config.yml\n.github/workflows/build.yml\nbin/tool_name\nCHANGELOG.md\nCITATION.cff\nREADME.md\nmain.nf\ndocs/_quarto.yml\nnextflow.config\npyproject.toml\nsrc/__main__.py\nEdit pyproject.toml and nextflow.config with correct metadata for your tool. You will likely need to change:\n\nauthor names and emails\ndependencies\nproject URLs\n\nWrite your nextflow workflow.\n\nWhere possible, reuse existing modules and subworklows from CCBR/nf-modules1. Also consider contributing new modules & subworkflows to that repository!\n\nWrite your documentation in docs/ and enable GitHub Pages.\n\nIn settings, go to General &gt; Pages and select the gh-pages branch. Quarto will render your site (with quarto-version-selector for versioned docs) under the gh-pages branch, and GitHub Pages will make it available at https://OWNER.github.io/TOOL_NAME.\n\nEdit the README:\n\nChange the title and description.\nDelete the section Using this template.\n\nYou can look for instances of TOOL_NAME in case you missed any with grep:\ngrep -ir \"TOOL_NAME\" .\nIf your repo is not part of CCBR, you will also want to look for instances of “CCBR” and “CCR Collaborative Bioinformatics Resource” and replace them with your organization.\ngrep -ir \"CCBR\\|CCR\" .\n\nFor an example of this template in action, see the CHAMPAGNE repo. For a list of all repositories that were created from this template, see this GitHub search.",
+    "crumbs": [
+      "Home",
+      "Background"
+    ]
   },
   {
-    "objectID": "user-guide/genomes.html#supported-reference-genomes",
-    "href": "user-guide/genomes.html#supported-reference-genomes",
-    "title": "Genomes",
+    "objectID": "index.html#usage",
+    "href": "index.html#usage",
+    "title": "Nextflow Template ",
     "section": "",
-    "text": "These genomes are available on biowulf.\n\n\nThese genomes can be passed to the --genome parameter.\n\n\n\nspecies: Homo sapiens\nfasta: ${params.index_dir}/hg38_basic/hg38_basic.fa\ngenes_gtf: ${params.index_dir}/hg38_basic/genes.gtf\nblacklist_index: ${params.index_dir}/hg38_basic/indexes/blacklist/hg38.blacklist_v3.chrM.chr_rDNA.*\nreference_index: ${params.index_dir}/hg38_basic/bwa_index/hg38*\nchromosomes_dir: ${params.index_dir}/hg38_basic/Chromsomes/\nchrom_sizes: ${params.index_dir}/hg38_basic/indexes/hg38.fa.sizes\ngene_info: ${params.index_dir}/hg38_basic/geneinfo.bed\neffective_genome_size: 2700000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_HUMAN_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Hsapiens.UCSC.hg38.knownGene\nbioc_annot: org.Hs.eg.db\n\n\n\n\n\nspecies: Homo sapiens\nfasta: ${params.index_dir}/hg19_basic/hg19.fa\ngenes_gtf: ${params.index_dir}/hg19_basic/genes.gtf\nblacklist_index: ${params.index_dir}/hg19_basic/indexes/blacklist/hg19.blacklist.*\nreference_index: ${params.index_dir}/hg19_basic/bwa_index/hg19.*\nchromosomes_dir: ${params.index_dir}/hg19_basic/Chromosomes\nchrom_sizes: ${params.index_dir}/hg19_basic/Chromosomes/chrom.sizes\ngene_info: ${params.index_dir}/hg19_basic/geneinfo.bed\neffective_genome_size: 2700000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_HUMAN_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Hsapiens.UCSC.hg38.knownGene\nbioc_annot: org.Hs.eg.db\n\n\n\n\n\nspecies: Mus musculus\nfasta: ${params.index_dir}/mm10_basic/mm10_basic.fa\ngenes_gtf: ${params.index_dir}/mm10_basic/genes.gtf\nblacklist_index: ${params.index_dir}/mm10_basic/indexes/blacklist/mm10.blacklist.chrM.chr_rDNA.*\nreference_index: ${params.index_dir}/mm10_basic/indexes/reference/mm10*\nchromosomes_dir: ${params.index_dir}/mm10_basic/Chromsomes/\nchrom_sizes: ${params.index_dir}/mm10_basic/indexes/mm10.fa.sizes\ngene_info: ${params.index_dir}/mm10_basic/geneinfo.bed\neffective_genome_size: 2400000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_MOUSE_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Mmusculus.UCSC.mm10.knownGene\nbioc_annot: org.Mmu.eg.db\n\n\n\n\n\nThese genomes can be passed to the --spike_genome parameter.\n\n\n\nspecies: Drosophila melanogaster\nfasta: ${params.index_dir}/dmelr6.32/indexes/dmelr6.32.fa\nreference_index: ${params.index_dir}/dmelr6.32/indexes/bwa/Drosophila_melanogaster.*\nblacklist_index: ${params.index_dir}/dmelr6.32/indexes/blacklist/dmelr6.32.blacklist.*\nblacklist_bed: ${params.index_dir}/dmelr6.32/indexes/dm6-blacklist.v2.no_chr.bed.gz\neffective_genome_size: 142573017\nchrom_sizes: ${params.index_dir}/dmelr6.32/chrom_dmelr6.28.sizes\n\n\n\n\n\nspecies: Escherichia coli K-12\nfasta: ${params.index_dir}/ecoli_k12/indexes/ecoli_k12.fa\nreference_index: ${params.index_dir}/ecoli_k12/indexes/ecoli_k12.*\nblacklist_bed: NO_FILE\neffective_genome_size: 4641652\nchrom_sizes: ${params.index_dir}/ecoli_k12/Chromosomes/chrom.sizes"
+    "text": "This workflow requires Nextflow 25.10.0 or later.\nInstall the tool in edit mode:\npip3 install -e .\nView CLI options:\ntool_name --help\nNavigate to your project directory and initialize required config files:\ntool_name init\nRun the example:\ntool_name run --input assets/samplesheet.csv --mode local\nSee the output guide for the files written under results/.\n\n\n\ndag",
+    "crumbs": [
+      "Home",
+      "Background"
+    ]
+  },
+  {
+    "objectID": "index.html#help-contributing",
+    "href": "index.html#help-contributing",
+    "title": "Nextflow Template ",
+    "section": "",
+    "text": "Come across a bug? Open an issue and include a minimal reproducible example.\nHave a question? Ask it in discussions.\nWant to contribute to this project? Check out the contributing guidelines.",
+    "crumbs": [
+      "Home",
+      "Background"
+    ]
+  },
+  {
+    "objectID": "index.html#references",
+    "href": "index.html#references",
+    "title": "Nextflow Template ",
+    "section": "",
+    "text": "This repo was originally generated from the CCBR Nextflow Template. The template takes inspiration from nektool2 and the nf-core template. If you plan to contribute your pipeline to nf-core, don’t use this template – instead follow nf-core’s instructions3.",
+    "crumbs": [
+      "Home",
+      "Background"
+    ]
+  },
+  {
+    "objectID": "index.html#footnotes",
+    "href": "index.html#footnotes",
+    "title": "Nextflow Template ",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nSee also our reusable modules and subworkflows for CCBR nextflow pipelines: https://github.com/CCBR/nf-modules↩︎\nnektool https://github.com/beardymcjohnface/nektool↩︎\ninstructions for nf-core pipelines https://nf-co.re/docs/contributing/tutorials/creating_with_nf_core↩︎",
+    "crumbs": [
+      "Home",
+      "Background"
+    ]
   },
   {
     "objectID": "user-guide/output.html",
@@ -415,99 +375,135 @@
     ]
   },
   {
-    "objectID": "user-guide/preparing-files.html",
-    "href": "user-guide/preparing-files.html",
-    "title": "2. Preparing Files",
+    "objectID": "user-guide/run.html",
+    "href": "user-guide/run.html",
+    "title": "3. Running the Pipeline",
     "section": "",
-    "text": "This should describe any input files needed, including config files, manifest files, and sample files. An example is provided below.",
+    "text": "This should include all information about the various run commands provided within the pipeline.",
     "crumbs": [
       "Home",
       "Usage",
-      "2. Preparing Files"
+      "3. Running the Pipeline"
     ]
   },
   {
-    "objectID": "user-guide/preparing-files.html#configs",
-    "href": "user-guide/preparing-files.html#configs",
-    "title": "2. Preparing Files",
-    "section": "2.1 Configs",
-    "text": "2.1 Configs\nThe configuration files control parameters and software of the pipeline. These files are listed below:\n\nconfig/config.yaml\nresources/cluster.yaml\nresources/tools.yaml\n\n\n2.1.1 Cluster Config\nThe cluster configuration file dictates the resources to be used during submission to Biowulf HPC. There are two different ways to control these parameters - first, to control the default settings, and second, to create or edit individual rules. These parameters should be edited with caution, after significant testing.\n\n\n2.1.2 Tools Config\nThe tools configuration file dictates the version of each software or program that is being used in the pipeline.\n\n\n2.1.3 Config YAML\nThere are several groups of parameters that are editable for the user to control the various aspects of the pipeline. These are :\n\nFolders and Paths\n\nThese parameters will include the input and output files of the pipeline, as well as list all manifest names.\n\nUser parameters\n\nThese parameters will control the pipeline features. These include thresholds and whether to perform processes.\n\nReferences\n\nThese parameters will control the location of index files, spike-in references, adaptors and species calling information.\n\n\n\n2.1.3.1 User Parameters\n\n2.1.3.1.1 Duplication Status\nUsers can select duplicated peaks (dedup) or non-deduplicated peaks (no_dedup) through the user parameter.\ndupstatus: \"dedup, no_dedup\"\n\n\n2.1.3.1.2 Macs2 additional option\nMACS2 can be run with or without the control. adding a control will increase peak specificity Selecting “Y” for the macs2_control will run the paired control sample provided in the sample manifest\n\n\n\n2.1.3.2 References\nAdditional reference files may be added to the pipeline, if other species were to be used.\nThe absolute file paths which must be included are:\n\nfa: “/path/to/species.fa”\nblacklist: “/path/to/blacklistbed/species.bed”\n\nThe following information must be included:\n\nregions: “list of regions to be included; IE chr1 chr2 chr3”\nmacs2_g: “macs2 genome shorthand; IE mm IE hs”",
+    "objectID": "user-guide/run.html#pipeline-overview",
+    "href": "user-guide/run.html#pipeline-overview",
+    "title": "3. Running the Pipeline",
+    "section": "3.1 Pipeline Overview",
+    "text": "3.1 Pipeline Overview\nThe Snakemake workflow has a multiple options:\nUsage: bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle -m/--runmode=&lt;RUNMODE&gt; -w/--workdir=&lt;WORKDIR&gt;\n1.  RUNMODE: [Type: String] Valid options:\n    *) init : initialize workdir\n    *) run : run with slurm\n    *) reset : DELETE workdir dir and re-init it\n    *) dryrun : dry run snakemake to generate DAG\n    *) unlock : unlock workdir if locked by snakemake\n    *) runlocal : run without submitting to sbatch\n    *) testrun: run on cluster with included test dataset\n2.  WORKDIR: [Type: String]: Absolute or relative path to the output folder with write permissions.",
     "crumbs": [
       "Home",
       "Usage",
-      "2. Preparing Files"
+      "3. Running the Pipeline"
     ]
   },
   {
-    "objectID": "user-guide/preparing-files.html#preparing-manifests",
-    "href": "user-guide/preparing-files.html#preparing-manifests",
-    "title": "2. Preparing Files",
-    "section": "2.2 Preparing Manifests",
-    "text": "2.2 Preparing Manifests\nThere are two manifests, one which required for all pipelines and one that is only required if running a differential analysis. These files describe information on the samples and desired contrasts. The paths of these files are defined in the snakemake_config.yaml file. These files are:\n\nsamplemanifest\ncontrasts\n\n\n2.2.1 Samples Manifest (REQUIRED)\nThis manifest will include information to sample level information. It includes the following column headers:\n\nsampleName: the sample name WITHOUT replicate number (IE “SAMPLE”)\nreplicateNumber: the sample replicate number (IE “1”)\nisControl: whether the sample should be identified as a control (IE “Y”)\ncontrolName: the name of the control to use for this sample (IE “CONTROL”)\ncontrolReplicateNumber: the replicate number of the control to use for this sample (IE “1”)\npath_to_R1: the full path to R1 fastq file (IE “/path/to/sample1.R1.fastq”)\npath_to_R2: the full path to R1 fastq file (IE “/path/to/sample2.R2.fastq”)\n\nAn example sampleManifest file is shown below:\n\n\n\n\n\n\n\n\n\n\n\n\nsampleName\nreplicateNumber\nisControl\ncontrolName\ncontrolReplicateNumber\npath_to_R1\npath_to_R2\n\n\n\n\n53_H3K4me3\n1\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/53_H3K4me3_1.R1.fastq.gz\nPIPELINE_HOME/.test/53_H3K4me3_1.R2.fastq.gz\n\n\n53_H3K4me3\n2\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/53_H3K4me3_2.R1.fastq.gz\nPIPELINE_HOME/.test/53_H3K4me3_2.R2.fastq.gz\n\n\nHN6_H3K4me3\n1\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/HN6_H3K4me3_1.R1.fastq.gz\nPIPELINE_HOME/.test/HN6_H3K4me3_1.R2.fastq.gz\n\n\nHN6_H3K4me3\n2\nN\nHN6_IgG_rabbit_negative_control\n1\nPIPELINE_HOME/.test/HN6_H3K4me3_2.R1.fastq.gz\nPIPELINE_HOME/.test/HN6_H3K4me3_2.R2.fastq.gz\n\n\nHN6_IgG_rabbit_negative_control\n1\nY\n-\n-\nPIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R1.fastq.gz\nPIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R2.fastq.gz",
+    "objectID": "user-guide/run.html#commands-explained",
+    "href": "user-guide/run.html#commands-explained",
+    "title": "3. Running the Pipeline",
+    "section": "3.2 Commands explained",
+    "text": "3.2 Commands explained\nThe following explains each of the command options:\n\nPreparation Commands\n\ninit (REQUIRED): This must be performed before any Snakemake run (dry, local, cluster) can be performed. This will copy the necessary config, manifest and Snakefiles needed to run the pipeline to the provided output directory.\ndryrun (OPTIONAL): This is an optional step, to be performed before any Snakemake run (local, cluster). This will check for errors within the pipeline, and ensure that you have read/write access to the files needed to run the full pipeline.\n\nProcessing Commands\n\nlocal: This will run the pipeline on a local node. NOTE: This should only be performed on an interactive node.\nrun: This will submit a master job to the cluster, and subsequent sub-jobs as needed to complete the workflow. An email will be sent when the pipeline begins, if there are any errors, and when it completes.\n\nOther Commands (All optional)\n\nunlock: This will unlock the pipeline if an error caused it to stop in the middle of a run.\ntestrun: This will run a test of the pipeline with test data\n\n\nTo run any of these commands, follow the the syntax:\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=COMMAND --workdir=/path/to/output/dir",
     "crumbs": [
       "Home",
       "Usage",
-      "2. Preparing Files"
+      "3. Running the Pipeline"
     ]
   },
   {
-    "objectID": "user-guide/test-info.html",
-    "href": "user-guide/test-info.html",
-    "title": "5. Pipeline Tutorial",
+    "objectID": "user-guide/run.html#typical-workflow",
+    "href": "user-guide/run.html#typical-workflow",
+    "title": "3. Running the Pipeline",
+    "section": "3.3 Typical Workflow",
+    "text": "3.3 Typical Workflow\nA typical command workflow, running on the cluster, is as follows:\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=init --workdir=/path/to/output/dir\n\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdir=/path/to/output/dir\n\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "3. Running the Pipeline"
+    ]
+  },
+  {
+    "objectID": "user-guide/run.html#slurm-job-summary",
+    "href": "user-guide/run.html#slurm-job-summary",
+    "title": "3. Running the Pipeline",
+    "section": "Slurm job summary",
+    "text": "Slurm job summary\ntool_name run --mode slurm returns as soon as it submits the batch job. When that batch job finishes, the end of its log, log/slurm_&lt;job_id&gt;.log in the launch directory, has a jobby summary of every Slurm task recorded in .nextflow.log. The summary runs after Nextflow exits, so tasks that were cancelled because the workflow failed show their final state. A jobby failure does not change the batch job’s exit status.\njobby is installed with ccbr_tools and must be on the batch job’s PATH. To regenerate the summary after the run, use jobby .nextflow.log --include-completed from the launch directory, or pass the log path set by NXF_LOG_FILE if you customized it.",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "3. Running the Pipeline"
+    ]
+  },
+  {
+    "objectID": "user-guide/troubleshooting.html",
+    "href": "user-guide/troubleshooting.html",
+    "title": "Troubleshooting",
     "section": "",
-    "text": "This should walk the user through the steps of running the pipeline using test data",
+    "text": "This should include basic information on how to troubleshoot the pipeline. It should also include the main pipeliner developers contact information for users to utilize, as needed.",
     "crumbs": [
       "Home",
       "Usage",
-      "5. Running Test Data"
+      "Troubleshooting"
     ]
   },
   {
-    "objectID": "user-guide/test-info.html#getting-started",
-    "href": "user-guide/test-info.html#getting-started",
-    "title": "5. Pipeline Tutorial",
-    "section": "5.1 Getting Started",
-    "text": "5.1 Getting Started\nReview the information on the Getting Started for a complete overview the pipeline. The tutorial below will use test data available on NIH Biowulf HPC only. All example code will assume you are running v1.0 of the pipeline, using test data available on GitHub.\nA. Change working directory to the CARLISLE repository\nB. Initialize Pipeline\nbash ./path/to/dir/carlisle --runmode=init --workdir=/path/to/output/dir",
+    "objectID": "user-guide/troubleshooting.html#email",
+    "href": "user-guide/troubleshooting.html#email",
+    "title": "Troubleshooting",
+    "section": "1.1 Email",
+    "text": "1.1 Email\nCheck your email for an email regarding pipeline failure. You will receive an email from slurm@biowulf.nih.gov with the subject: Slurm Job_id=[#] Name=CARLISLE Failed, Run time [time], FAILED, ExitCode 1",
     "crumbs": [
       "Home",
       "Usage",
-      "5. Running Test Data"
+      "Troubleshooting"
     ]
   },
   {
-    "objectID": "user-guide/test-info.html#about-the-test-data",
-    "href": "user-guide/test-info.html#about-the-test-data",
-    "title": "5. Pipeline Tutorial",
-    "section": "5.2 About the test data",
-    "text": "5.2 About the test data\nThis test data consists of sub-sampled inputs, consisting of two pairs of two replicate samples and one control. The reference to be used is hg38.",
+    "objectID": "user-guide/troubleshooting.html#review-the-log-files",
+    "href": "user-guide/troubleshooting.html#review-the-log-files",
+    "title": "Troubleshooting",
+    "section": "1.2 Review the log files",
+    "text": "1.2 Review the log files\nReview the logs in two ways:\n\nReview the master slurm file: This file will be found in the /path/to/results/dir/ and titled slurm-[jobid].out. Reviewing this file will tell you what rule errored, and for any local SLURM jobs, provide error details\nReview the individual rule log files: After reviewing the master slurm-file, review the specific rules that failed within the /path/to/results/dir/logs/. Each rule will include a .err and .out file, with the following formatting: {rulename}.{masterjobID}.{individualruleID}.{wildcards from the rule}.{out or err}",
     "crumbs": [
       "Home",
       "Usage",
-      "5. Running Test Data"
+      "Troubleshooting"
     ]
   },
   {
-    "objectID": "user-guide/test-info.html#submit-the-test-data",
-    "href": "user-guide/test-info.html#submit-the-test-data",
-    "title": "5. Pipeline Tutorial",
-    "section": "5.3 Submit the test data",
-    "text": "5.3 Submit the test data\nTest data is included in the .test directory as well as the config directory.\nA Run the test command to prepare the data, perform a dry-run and submit to the cluster\nbash ./path/to/dir/carlisle --runmode=testrun --workdir=/path/to/output/dir\n\n\nAn expected output for the testrun is as follows:\n\nJob stats:\njob                              count    min threads    max threads\n-----------------------------  -------  -------------  -------------\nDESeq                                  24              1              1\nalign                                   9             56             56\nalignstats                              9              2              2\nall                                     1              1              1\nbam2bg                                  9              4              4\ncreate_contrast_data_files             24              1              1\ncreate_contrast_peakcaller_files       12              1              1\ncreate_reference                        1             32             32\ncreate_replicate_sample_table           1              1              1\ndiffbb                                 24              1              1\nfilter                                 18              2              2\nfindMotif                              96              6              6\ngather_alignstats                       1              1              1\ngo_enrichment                          12              1              1\ngopeaks_broad                          16              2              2\ngopeaks_narrow                         16              2              2\nmacs2_broad                            16              2              2\nmacs2_narrow                           16              2              2\nmake_counts_matrix                     24              1              1\nmultiqc                                 2              1              1\nqc_fastqc                               9              1              1\nrose                                   96              2              2\nseacr_relaxed                          16              2              2\nseacr_stringent                        16              2              2\nspikein_assessment                      1              1              1\ntrim                                    9             56             56\ntotal                                 478              1             56",
+    "objectID": "user-guide/troubleshooting.html#restart-the-run",
+    "href": "user-guide/troubleshooting.html#restart-the-run",
+    "title": "Troubleshooting",
+    "section": "1.3 Restart the run",
+    "text": "1.3 Restart the run\nAfter addressing the issue, unlock the output directory, perform another dry-run and check the status of the pipeline, then resubmit to the cluster.\n#unlock dir\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=unlock --workdir=/path/to/output/dir\n\n#perform dry-run\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdir=/path/to/output/dir\n\n#submit to cluster\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir",
     "crumbs": [
       "Home",
       "Usage",
-      "5. Running Test Data"
+      "Troubleshooting"
     ]
   },
   {
-    "objectID": "user-guide/test-info.html#review-outputs",
-    "href": "user-guide/test-info.html#review-outputs",
-    "title": "5. Pipeline Tutorial",
-    "section": "5.4 Review outputs",
-    "text": "5.4 Review outputs\nReview the expected outputs on the Output page. If there are errors, review and performing stesp described on the Troubleshooting page as needed.",
+    "objectID": "user-guide/troubleshooting.html#contact-information",
+    "href": "user-guide/troubleshooting.html#contact-information",
+    "title": "Troubleshooting",
+    "section": "1.4 Contact information",
+    "text": "1.4 Contact information\nIf after troubleshooting, the error cannot be resolved, or if a bug is found, please create an issue and send and email to Samantha Chill.",
     "crumbs": [
       "Home",
       "Usage",
-      "5. Running Test Data"
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "user-guide/genomes.html",
+    "href": "user-guide/genomes.html",
+    "title": "Supported reference genomes",
+    "section": "",
+    "text": "Genomes\nThese genomes are available on Biowulf. The lists are generated from conf/genomes.config.\n\nReference Genomes\nThese genomes can be passed to the --genome parameter.\n\nhg38\n\nspecies: Homo sapiens\nfasta: ${params.index_dir}/hg38_basic/hg38_basic.fa\ngenes_gtf: ${params.index_dir}/hg38_basic/genes.gtf\nblacklist_index: ${params.index_dir}/hg38_basic/indexes/blacklist/hg38.blacklist_v3.chrM.chr_rDNA.*\nreference_index: ${params.index_dir}/hg38_basic/bwa_index/hg38*\nchromosomes_dir: ${params.index_dir}/hg38_basic/Chromsomes/\nchrom_sizes: ${params.index_dir}/hg38_basic/indexes/hg38.fa.sizes\ngene_info: ${params.index_dir}/hg38_basic/geneinfo.bed\neffective_genome_size: 2700000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_HUMAN_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Hsapiens.UCSC.hg38.knownGene\nbioc_annot: org.Hs.eg.db\n\n\n\nhg19\n\nspecies: Homo sapiens\nfasta: ${params.index_dir}/hg19_basic/hg19.fa\ngenes_gtf: ${params.index_dir}/hg19_basic/genes.gtf\nblacklist_index: ${params.index_dir}/hg19_basic/indexes/blacklist/hg19.blacklist.*\nreference_index: ${params.index_dir}/hg19_basic/bwa_index/hg19.*\nchromosomes_dir: ${params.index_dir}/hg19_basic/Chromosomes\nchrom_sizes: ${params.index_dir}/hg19_basic/Chromosomes/chrom.sizes\ngene_info: ${params.index_dir}/hg19_basic/geneinfo.bed\neffective_genome_size: 2700000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_HUMAN_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Hsapiens.UCSC.hg38.knownGene\nbioc_annot: org.Hs.eg.db\n\n\n\nmm10\n\nspecies: Mus musculus\nfasta: ${params.index_dir}/mm10_basic/mm10_basic.fa\ngenes_gtf: ${params.index_dir}/mm10_basic/genes.gtf\nblacklist_index: ${params.index_dir}/mm10_basic/indexes/blacklist/mm10.blacklist.chrM.chr_rDNA.*\nreference_index: ${params.index_dir}/mm10_basic/indexes/reference/mm10*\nchromosomes_dir: ${params.index_dir}/mm10_basic/Chromsomes/\nchrom_sizes: ${params.index_dir}/mm10_basic/indexes/mm10.fa.sizes\ngene_info: ${params.index_dir}/mm10_basic/geneinfo.bed\neffective_genome_size: 2400000000\nmeme_motifs: ${projectDir}/assets/HOCOMOCOv11_core_MOUSE_mono_meme_format.tar.gz\nbioc_txdb: TxDb.Mmusculus.UCSC.mm10.knownGene\nbioc_annot: org.Mmu.eg.db\n\n\n\n\nSpike-in Genomes\nThese genomes can be passed to the --spike_genome parameter.\n\ndmelr6.32\n\nspecies: Drosophila melanogaster\nfasta: ${params.index_dir}/dmelr6.32/indexes/dmelr6.32.fa\nreference_index: ${params.index_dir}/dmelr6.32/indexes/bwa/Drosophila_melanogaster.*\nblacklist_index: ${params.index_dir}/dmelr6.32/indexes/blacklist/dmelr6.32.blacklist.*\nblacklist_bed: ${params.index_dir}/dmelr6.32/indexes/dm6-blacklist.v2.no_chr.bed.gz\neffective_genome_size: 142573017\nchrom_sizes: ${params.index_dir}/dmelr6.32/chrom_dmelr6.28.sizes\n\n\n\necoli_k12\n\nspecies: Escherichia coli K-12\nfasta: ${params.index_dir}/ecoli_k12/indexes/ecoli_k12.fa\nreference_index: ${params.index_dir}/ecoli_k12/indexes/ecoli_k12.*\nblacklist_bed: NO_FILE\neffective_genome_size: 4641652\nchrom_sizes: ${params.index_dir}/ecoli_k12/Chromosomes/chrom.sizes",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "Reference Genomes"
     ]
   }
 ]
