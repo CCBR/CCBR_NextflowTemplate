@@ -411,7 +411,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#expected-outputs" id="toc-expected-outputs" class="nav-link active" data-scroll-target="#expected-outputs">4. Expected Outputs</a></li>
+  <li><a href="#workflow-outputs" id="toc-workflow-outputs" class="nav-link active" data-scroll-target="#workflow-outputs">Workflow outputs</a>
+  <ul class="collapse">
+  <li><a href="#defining-outputs-in-a-pipeline" id="toc-defining-outputs-in-a-pipeline" class="nav-link" data-scroll-target="#defining-outputs-in-a-pipeline">Defining outputs in a pipeline</a></li>
+  <li><a href="#documenting-your-pipelines-outputs" id="toc-documenting-your-pipelines-outputs" class="nav-link" data-scroll-target="#documenting-your-pipelines-outputs">Documenting your pipeline’s outputs</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/output.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/output.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -422,9 +426,23 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<p>This should include all pertitant information about output files, including extensions that differentiate files. An example is provided below.</p>
-<section id="expected-outputs" class="level1">
-<h1>4. Expected Outputs</h1>
+<section id="workflow-outputs" class="level1">
+<h1>Workflow outputs</h1>
+<p>The example workflow writes these files under <code>results/</code> in the launch directory:</p>
+<ul>
+<li><code>yeet/input.txt</code>: the input samplesheet path, which is also printed in the run log.</li>
+<li><code>pipeline_info/software_versions.csv</code>: one row per distinct process, tool, and version reported by the tasks that ran.</li>
+<li><code>pipeline_info/</code>: the existing execution reports, trace, DAG, and provenance files.</li>
+</ul>
+<p>Set <code>--outputDir</code> to change the results directory and <code>--publish_dir_mode</code> to change how task files are published (for example, <code>copy</code> instead of the default <code>link</code>). When setting these parameters in a separate <code>-c</code> config, also set <code>outputDir = params.outputDir</code> and <code>workflow.output.mode = params.publish_dir_mode</code> after the <code>params</code> block, as in <code>conf/ci_stub.config</code>. The bundled test configuration publishes to <code>results/test/</code> whether loaded with <code>-profile test</code> or <code>-c conf/test.config</code>.</p>
+<section id="defining-outputs-in-a-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="defining-outputs-in-a-pipeline">Defining outputs in a pipeline</h2>
+<p>Assign the channels you want to publish in the entry workflow’s <code>publish:</code> section and define their destinations in the top-level <code>output</code> block. Files emitted by processes are not published automatically.</p>
+<p>To include a tool version in the report, have its process send a tuple of <code>(process name, tool name, version)</code> to <code>topic: versions</code>. The entry workflow collects these tuples from <code>channel.topic('versions')</code>, so subworkflows do not need to pass them through as explicit outputs.</p>
+</section>
+<section id="documenting-your-pipelines-outputs" class="level2">
+<h2 class="anchored" data-anchor-id="documenting-your-pipelines-outputs">Documenting your pipeline’s outputs</h2>
+<p>Replace these examples with the directory layout and file types users should expect from your pipeline. For example:</p>
 <p>The following directories are created under the WORKDIR/results directory:</p>
 <ul>
 <li>alignment_stats: this directory include information on the alignment of each sample</li>
@@ -502,6 +520,7 @@ ul.task-list li input[type="checkbox"] {
 │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── peak_output</code></pre>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
