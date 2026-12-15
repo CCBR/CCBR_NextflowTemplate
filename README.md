@@ -81,6 +81,8 @@ For a list of all repositories that were created from this template, see
 
 ## Usage
 
+This workflow requires Nextflow 25.10.0 or later.
+
 Install the tool in edit mode:
 
 ```sh
@@ -99,11 +101,13 @@ Navigate to your project directory and initialize required config files:
 tool_name init
 ```
 
-Run the example
+Run the example:
 
 ```sh
-tool_name run --input "Hello world"
+tool_name run --input assets/samplesheet.csv --mode local
 ```
+
+See the [output guide](docs/user-guide/output.md) for the files written under `results/`.
 
 ![dag](assets/dag.png)
 

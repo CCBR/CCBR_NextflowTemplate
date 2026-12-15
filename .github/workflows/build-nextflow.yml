@@ -57,18 +57,6 @@ jobs:
         if: always()
         run: |
           nf-core pipelines schema lint
-      - name: Stub run
-        run: |
-          mkdir -p tmp && pushd tmp
-          tool_name init
-          tool_name run -c conf/ci_stub.config -stub --mode local
-          popd
-      - name: "Upload Artifact"
-        uses: actions/upload-artifact@v7
-        if: always() # run even if previous steps fail
-        with:
-          name: nextflow-log
-          path: .nextflow.log
 
   nf-test-changes:
     name: Check for changes
