@@ -8,6 +8,7 @@
 ### New features
 
 - new feat 1
+- Include a `jobby` task summary in the Slurm batch log when a workflow finishes. (#107, @kelly-sovacool)
 
 ### Bug fixes
 
