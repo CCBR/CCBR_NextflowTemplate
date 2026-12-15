@@ -89,6 +89,7 @@ the workflow. This does not change library lookup or the engine's internal cache
 Maintainers with write access to the shared library can use `--sif-cache` to
 point to that library when updating a deployment. Ensure any new images are
 readable by all intended users before making the updated pipeline available.
+
 ## Slurm job summary
 
 `tool_name run --mode slurm` returns as soon as it submits the batch job. When

@@ -3,11 +3,10 @@ import pathlib
 import subprocess
 from unittest.mock import Mock
 
+import pytest
 from click.testing import CliRunner
 
 from src.__main__ import cli, repo_base
-
-import pytest
 
 TOOL_CLI = pathlib.Path(__file__).resolve().parents[1] / "bin" / "tool_name"
 
