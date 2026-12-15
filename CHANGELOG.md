@@ -8,10 +8,12 @@
 ### New features
 
 - new feat 1
+- Add `tool_name cache` to prepare container images for the detected cluster, with options to list images without pulling and override the download destination. (#106, @kelly-sovacool)
 
 ### Bug fixes
 
 - description of bug fixed
+- Reuse shared container images on Biowulf and FRCE without writing to the shared library, and use a per-user cache for missing images. (#106, @kelly-sovacool)
 
 ## TOOL_NAME v0.1.0
 

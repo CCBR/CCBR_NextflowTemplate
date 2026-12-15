@@ -40,6 +40,10 @@
                     "fa_icon": "fas fa-folder",
                     "hidden": true
                 },
+                "sif_cache": {
+                    "type": "string",
+                    "description": "Override Nextflow's writable cache directory for Apptainer and Singularity images."
+                },
                 "publish_dir_mode": {
                     "type": "string",
                     "default": "link",

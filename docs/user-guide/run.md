@@ -51,6 +51,45 @@ bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdi
 bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir
 ```
 
+## 3.4 Preparing container images
+
+With Nextflow and the container engine on your `PATH` (load the relevant cluster
+modules first), run:
+
+```sh
+tool_name cache --dry-run
+tool_name cache
+```
+
+`--dry-run` lists the workflow's unique image references without pulling them.
+Without that flag, `cache` uses `nextflow inspect -concretize` to find or pull the
+images and prints the local paths reported by Nextflow. It does not require
+`tool_name init`.
+
+| Detected site | Default engine | Shared image library                | Writable Nextflow image cache                          |
+| ------------- | -------------- | ----------------------------------- | ------------------------------------------------------ |
+| Biowulf       | Apptainer      | `/data/CCBR_Pipeliner/SIFs`         | `/data/$USER/nxf_singularity_cache`                    |
+| FRCE          | Singularity    | `/mnt/projects/CCBR-Pipelines/SIFs` | `/scratch/cluster_scratch/$USER/nxf_singularity_cache` |
+| Other         | Singularity    | Nextflow default                    | Nextflow default                                       |
+
+On Biowulf, `-profile biowulf,singularity` selects Singularity with the same
+library and cache. Use `-profile apptainer` to select Apptainer independently
+of a site profile.
+
+Nextflow checks the shared image library (`apptainer.libraryDir` or
+`singularity.libraryDir`) before its writable image cache. The library only
+needs to be readable by users. Images missing from the library go into the
+user's Nextflow cache. The engine's internal download cache
+(`APPTAINER_CACHEDIR` or `SINGULARITY_CACHEDIR`) is separate and must not point
+to the shared library; leave it at the cluster module's per-user default.
+
+To use a different Nextflow image cache, pass `tool_name cache --sif-cache /path/to/cache`
+and pass the matching `--sif_cache /path/to/cache` Nextflow parameter when running
+the workflow. This does not change library lookup or the engine's internal cache.
+Maintainers with write access to the shared library can use `--sif-cache` to
+point to that library when updating a deployment. Ensure any new images are
+readable by all intended users before making the updated pipeline available.
+
 ## Slurm job summary
 
 `tool_name run --mode slurm` returns as soon as it submits the batch job. When

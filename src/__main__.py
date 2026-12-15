@@ -170,6 +170,34 @@ def init(output, **kwargs):
 
 
 @click.command()
+@click.option(
+    "--sif-cache",
+    "--sif_cache",
+    type=click.Path(file_okay=False, path_type=pathlib.Path),
+    help="Directory for downloaded images. Defaults to the selected profile's cache.",
+)
+@click.option(
+    "--dry-run",
+    "--dry_run",
+    is_flag=True,
+    help="List image references without pulling them.",
+)
+def cache(sif_cache, dry_run):
+    """Cache workflow containers using the local cluster's Nextflow profile."""
+    try:
+        images = ccbr_tools.pipeline.nextflow.cache_images(
+            nextfile_path=repo_base("main.nf"),
+            destination=sif_cache,
+            dry_run=dry_run,
+        )
+    except (OSError, RuntimeError) as error:
+        raise click.ClickException(f"Container caching failed: {error}") from error
+
+    for image in images:
+        click.echo(image)
+
+
+@click.command()
 @click.argument(
     "citation_file",
     type=click.Path(exists=True),
@@ -196,14 +224,13 @@ def cite(citation_file, output_format):
 
 cli.add_command(run)
 cli.add_command(init)
+cli.add_command(cache)
 cli.add_command(cite)
 
 
 def main():
-    cli()
+    cli(prog_name="tool_name")
 
-
-cli(prog_name="tool_name")
 
 if __name__ == "__main__":
     main()
