@@ -22,31 +22,67 @@ workflow LOG {
     log.info paramsSummaryLog(workflow)
 }
 
+def isPreview() {
+    return workflow.commandLine.tokenize().contains('-preview')
+}
+
 
 process yeet {
     container "${params.containers.base}"
 
+    input:
+        env 'INPUT_SAMPLE_SHEET'
+
     output:
-    stdout
+        stdout emit: text
+        path 'input.txt', emit: input_path
+        tuple val("${task.process}"), val('bash'), eval('echo "$BASH_VERSION"'), topic: versions
 
     script:
     """
-    echo ${params.input}
+    printf '%s\\n' "\$INPUT_SAMPLE_SHEET" | tee input.txt
     """
 }
 
 workflow {
-    LOG()
-    validateParameters()
+    main:
+        LOG()
+        validateParameters()
 
-    yeet | view
+        yeet(params.input)
+        yeet.out.text.view()
 
-    workflow.onComplete = {
-        if (!workflow.stubRun && !workflow.commandLine.contains('-preview')) {
-            def message = Utils.spooker(workflow)
-            if (message) {
-                println message
+        ch_versions = channel.topic('versions')
+            .unique()
+            .map { process_name, tool, version ->
+                [process: process_name, tool: tool, version: version]
             }
+
+        workflow.onComplete = {
+            if (!workflow.stubRun && !isPreview()) {
+                def message = Utils.spooker(workflow)
+                if (message) {
+                    println message
+                }
+            }
+        }
+
+    publish:
+        echoed_input = yeet.out.input_path
+        software_versions = ch_versions
+}
+
+// Older Nextflow releases can wait for unbound workflow outputs in preview mode.
+output {
+    echoed_input {
+        enabled(!isPreview())
+        path 'yeet'
+    }
+    software_versions {
+        enabled(!isPreview())
+        index {
+            path 'pipeline_info/software_versions.csv'
+            header true
         }
     }
 }

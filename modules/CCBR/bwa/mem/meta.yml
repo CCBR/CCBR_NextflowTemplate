@@ -41,10 +41,12 @@ output:
       type: file
       description: Output BAI index file
       pattern: "*.{bai}"
-  - versions:
-      type: file
-      description: File containing software versions
-      pattern: "versions.yml"
+  - versions_bwa:
+      type: tuple
+      description: Process name, tool name, and BWA version, also sent to the `versions` topic.
+  - versions_samtools:
+      type: tuple
+      description: Process name, tool name, and samtools version, also sent to the `versions` topic.
 authors:
   - "@kelly-sovacool"
 maintainers:

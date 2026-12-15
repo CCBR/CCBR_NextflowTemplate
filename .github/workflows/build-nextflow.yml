@@ -61,7 +61,21 @@ jobs:
         run: |
           mkdir -p tmp && pushd tmp
           tool_name init
-          tool_name run -c conf/ci_stub.config -stub --mode local
+          tool_name run -c conf/ci_stub.config -stub --mode local --outputDir results/ci
+          test -L results/ci/yeet/input.txt
+          test "$(cat results/ci/yeet/input.txt)" = assets/samplesheet.csv
+          test -s results/ci/pipeline_info/bco.json
+          test -s results/ci/pipeline_info/dag.html
+          python - <<'PY'
+          import csv
+
+          with open("results/ci/pipeline_info/software_versions.csv", newline="") as report:
+              versions = csv.DictReader(report)
+              assert versions.fieldnames == ["process", "tool", "version"]
+              [row] = versions
+              assert (row["process"], row["tool"]) == ("yeet", "bash")
+              assert row["version"] and row["version"][0].isdigit()
+          PY
           popd
       - name: "Upload Artifact"
         uses: actions/upload-artifact@v7

@@ -1,0 +1,28 @@
+nextflow_process {
+
+    name "Test Process BWA_MEM"
+    script "modules/CCBR/bwa/mem/main.nf"
+    process "BWA_MEM"
+
+    test("reports BWA and samtools versions") {
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.value([[id: 'test'], []])
+                input[1] = channel.value([[id: 'reference'], []])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.versions_bwa[0][0..1] == ['BWA_MEM', 'bwa']
+            assert process.out.versions_bwa[0][2] ==~ /\d+\.\d+.*/
+            assert process.out.versions_samtools[0][0..1] == ['BWA_MEM', 'samtools']
+            assert process.out.versions_samtools[0][2] ==~ /\d+\.\d+.*/
+        }
+    }
+
+}
