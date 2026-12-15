@@ -8,6 +8,7 @@
 ### New features
 
 - new feat 1
+- Slurm batch logs now end with a `jobby` summary of every pipeline task, including failed and cancelled tasks. (#107, @kelly-sovacool)
 
 ### Bug fixes
 

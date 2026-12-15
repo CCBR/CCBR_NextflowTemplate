@@ -50,3 +50,16 @@ bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdi
 
 bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir
 ```
+
+## Slurm job summary
+
+`tool_name run --mode slurm` returns as soon as it submits the batch job. When
+that batch job finishes, the end of its log, `log/slurm_<job_id>.log` in the
+launch directory, has a `jobby` summary of every Slurm task recorded in
+`.nextflow.log`. The summary runs after Nextflow exits, so tasks that were cancelled because the workflow failed show their
+final state. A `jobby` failure does not change the batch job's exit status.
+
+`jobby` is installed with `ccbr_tools` and must be on the batch job's `PATH`.
+To regenerate the summary after the run, use
+`jobby .nextflow.log --include-completed` from the launch directory, or pass
+the log path set by `NXF_LOG_FILE` if you customized it.
