@@ -1,4 +1,8 @@
 class Utils {
+    public static boolean isPreview(workflow) {
+        return workflow.commandLine.tokenize().contains('-preview')
+    }
+
     // run spooker for the workflow
     public static String spooker(workflow) {
         def pipeline_name = "${workflow.manifest.name.tokenize('/')[-1]}"

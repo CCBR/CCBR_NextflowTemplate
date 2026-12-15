@@ -22,11 +22,6 @@ workflow LOG {
     log.info paramsSummaryLog(workflow)
 }
 
-def isPreview() {
-    return workflow.commandLine.tokenize().contains('-preview')
-}
-
-
 process yeet {
     container "${params.containers.base}"
 
@@ -59,7 +54,7 @@ workflow {
             }
 
         workflow.onComplete = {
-            if (!workflow.stubRun && !isPreview()) {
+            if (!workflow.stubRun && !Utils.isPreview(workflow)) {
                 def message = Utils.spooker(workflow)
                 if (message) {
                     println message
@@ -75,11 +70,11 @@ workflow {
 // Older Nextflow releases can wait for unbound workflow outputs in preview mode.
 output {
     echoed_input {
-        enabled(!isPreview())
+        enabled(!Utils.isPreview(workflow))
         path 'yeet'
     }
     software_versions {
-        enabled(!isPreview())
+        enabled(!Utils.isPreview(workflow))
         index {
             path 'pipeline_info/software_versions.csv'
             header true
