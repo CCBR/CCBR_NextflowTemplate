@@ -2,6 +2,8 @@ import csv
 import pathlib
 import subprocess
 
+import pytest
+
 TOOL_CLI = pathlib.Path(__file__).resolve().parents[1] / "bin" / "tool_name"
 
 
@@ -104,3 +106,26 @@ def test_stub_run_publishes_outputs(tmp_path):
         None,
     )
     assert bash_version and bash_version[0].isdigit()
+
+
+@pytest.mark.parametrize(
+    "config_args",
+    [("-c", "conf/test.config"), ("-profile", "test")],
+    ids=["config-file", "profile"],
+)
+def test_stub_run_respects_test_output_dir(tmp_path, config_args):
+    run_cli(tmp_path, "init")
+    run_cli(
+        tmp_path,
+        "run",
+        "--mode",
+        "local",
+        *config_args,
+        "-stub",
+        "--input",
+        "assets/samplesheet.csv",
+    )
+
+    assert (tmp_path / "results/test/yeet/input.txt").is_file()
+    assert (tmp_path / "results/test/pipeline_info/software_versions.csv").is_file()
+    assert not (tmp_path / "results/yeet/input.txt").exists()

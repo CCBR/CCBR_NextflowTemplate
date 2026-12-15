@@ -11,6 +11,8 @@ change how task files are published (for example, `copy` instead of the default 
 When setting these parameters in a separate `-c` config, also set
 `outputDir = params.outputDir` and `workflow.output.mode = params.publish_dir_mode`
 after the `params` block, as in `conf/ci_stub.config`.
+The bundled test configuration publishes to `results/test/` whether loaded
+with `-profile test` or `-c conf/test.config`.
 
 ## Defining outputs in a pipeline
 
