@@ -3,8 +3,13 @@ project:
   output-dir: _site
   render:
     - "*.md"
+    - "*.qmd"
     - "user-guide/*.md"
+    - "user-guide/*.qmd"
     - "!_*.md"
+    - "!**/_*.qmd"
+  resources:
+    - "_extensions/CCBR/LICENSE.md"
 
 website:
   title: "TOOL_NAME"
@@ -52,7 +57,7 @@ website:
         contents:
           - href: contributing.md
             text: How to contribute
-          - href: contributors.md
+          - href: contributors.qmd
             text: Contributors
       - href: changelog.md
         text: Changelog

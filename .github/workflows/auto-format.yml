@@ -58,10 +58,6 @@ jobs:
         run: |
           python .github/genome_docs.py
 
-      - name: Write contributors page
-        run: |
-          python .github/contributors.py ${{ github.repository }}
-
       # mermaid diagrams
       - name: Setup mermaid-cli
         if: contains(steps.changed-files.outputs.changed_files_json, 'mermaid') || contains(steps.changed-files.outputs.changed_files_json, 'mmd')
@@ -93,9 +89,6 @@ jobs:
 
           git add docs/user-guide/genomes.md
           git commit -m "ci: 📑 update genomes docs with .github/genome_docs.py" || echo "nothing to commit"
-
-          git add docs/contributors.md
-          git commit -m "ci: 📑 update contributors page with .github/contributors.py" || echo "nothing to commit"
 
           git add .
           git commit -m "ci: 🤖 format everything with pre-commit" || echo "nothing to commit"
