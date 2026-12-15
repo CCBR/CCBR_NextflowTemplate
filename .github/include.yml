@@ -2,6 +2,8 @@
 ".":
   - ./nf-test.config
   - ./nextflow.config
+  - ./tests/nextflow.config
+  - ./tests/test-data.config
 tests:
   - ./assets/*
   - ./bin/*
