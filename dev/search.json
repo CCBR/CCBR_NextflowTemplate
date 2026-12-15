@@ -4,7 +4,7 @@
     "href": "user-guide/params.html",
     "title": "Parameter reference",
     "section": "",
-    "text": "How to set pipeline parameters\nAny parameter can be set via the CLI using two hyphens (--) followed by the parameter name and value. For example:\ntool_name run --output /data/$USER/tool_name_project \\\n    --input assets/samplesheet_hg38.csv \\\n    --contrasts assets/contrasts_hg38.csv \\\n    --genome hg38\nAlternatively, you can create a YAML file with the parameters you want to set. This is useful for managing multiple parameters or for sharing configurations with others. Here’s an example YAML file with some common parameters:\nassets/params.yml\ninput: './assets/samplesheet_hg38.csv'\ncontrasts: './assets/contrasts_hg38.csv'\ngenome: hg38\nYou can then use these parameters with the -params-file option:\ntool_name run --output /data/$USER/tool_name_project \\\n    -params-file assets/params.yml\nThis reference is generated from nextflow_schema.json. Edit parameter descriptions there.\nTODO one-line description of TOOL_NAME goes here\n\nInput/output options\nDefine where the pipeline should find input data and save output data.\n\n\n\n\n\n\n\n\n\n\n\nParameter\nDescription\nType\nDefault\nRequired\nHidden\n\n\n\n\ninput\nPath to comma-separated file containing information about the samples in the experiment. HelpYou will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.\nstring\n\nyes\n\n\n\ngenome\nReference genome (e.g. hg38, mm10). This can be a genome in conf/genomes.config, or see ‘Custom genome options’ to build a custom reference from a fasta & gtf file.\nstring\n\n\n\n\n\noutputDir\n\nstring\nresults\n\nyes\n\n\ntracedir\n\nstring\n${outputDir}/pipeline_info\n\nyes\n\n\npublish_dir_mode\nHow to publish files to the results directory. This parameter sets Nextflow’s workflow.output.mode configuration option. (accepted: link | copy | move | copyNoFollow | rellink | symlink)\nstring\nlink",
+    "text": "How to set pipeline parameters\nAny parameter can be set via the CLI using two hyphens (--) followed by the parameter name and value. For example:\ntool_name run --output /data/$USER/tool_name_project \\\n    --input assets/samplesheet_hg38.csv \\\n    --contrasts assets/contrasts_hg38.csv \\\n    --genome hg38\nAlternatively, you can create a YAML file with the parameters you want to set. This is useful for managing multiple parameters or for sharing configurations with others. Here’s an example YAML file with some common parameters:\nassets/params.yml\ninput: './assets/samplesheet_hg38.csv'\ncontrasts: './assets/contrasts_hg38.csv'\ngenome: hg38\nYou can then use these parameters with the -params-file option:\ntool_name run --output /data/$USER/tool_name_project \\\n    -params-file assets/params.yml\nThis reference is generated from nextflow_schema.json. Edit parameter descriptions there.\nTODO one-line description of TOOL_NAME goes here\n\nInput/output options\nDefine where the pipeline should find input data and save output data.\n\n\n\n\n\n\n\n\n\n\n\nParameter\nDescription\nType\nDefault\nRequired\nHidden\n\n\n\n\ninput\nPath to comma-separated file containing information about the samples in the experiment. HelpYou will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.\nstring\n\nyes\n\n\n\ngenome\nReference genome (e.g. hg38, mm10). This can be a genome in conf/genomes.config, or see ‘Custom genome options’ to build a custom reference from a fasta & gtf file.\nstring\n\n\n\n\n\noutputDir\n\nstring\nresults\n\nyes\n\n\ntracedir\n\nstring\n${outputDir}/pipeline_info\n\nyes\n\n\nsif_cache\nOverride Nextflow’s writable cache directory for Apptainer and Singularity images.\nstring\n\n\n\n\n\npublish_dir_mode\nHow to publish files to the results directory. This parameter sets Nextflow’s workflow.output.mode configuration option. (accepted: link | copy | move | copyNoFollow | rellink | symlink)\nstring\nlink",
     "crumbs": [
       "Home",
       "Usage",
@@ -244,7 +244,7 @@
     "href": "changelog.html",
     "title": "Changelog",
     "section": "",
-    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\n\n\n\n\n\ndescription of bug fixed",
+    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\nAdd tool_name cache to prepare container images for the detected cluster, with options to list images without pulling and override the download destination. (#106, @kelly-sovacool)\n\n\n\n\n\ndescription of bug fixed\nReuse shared container images on Biowulf and FRCE without writing to the shared library, and use a per-user cache for missing images. (#106, @kelly-sovacool)",
     "crumbs": [
       "Home",
       "Changelog"
@@ -255,7 +255,7 @@
     "href": "changelog.html#tool_name-development-version",
     "title": "Changelog",
     "section": "",
-    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\n\n\n\n\n\ndescription of bug fixed",
+    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\nAdd tool_name cache to prepare container images for the detected cluster, with options to list images without pulling and override the download destination. (#106, @kelly-sovacool)\n\n\n\n\n\ndescription of bug fixed\nReuse shared container images on Biowulf and FRCE without writing to the shared library, and use a per-user cache for missing images. (#106, @kelly-sovacool)",
     "crumbs": [
       "Home",
       "Changelog"
@@ -416,6 +416,18 @@
     "title": "3. Running the Pipeline",
     "section": "3.3 Typical Workflow",
     "text": "3.3 Typical Workflow\nA typical command workflow, running on the cluster, is as follows:\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=init --workdir=/path/to/output/dir\n\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdir=/path/to/output/dir\n\nbash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "3. Running the Pipeline"
+    ]
+  },
+  {
+    "objectID": "user-guide/run.html#preparing-container-images",
+    "href": "user-guide/run.html#preparing-container-images",
+    "title": "3. Running the Pipeline",
+    "section": "3.4 Preparing container images",
+    "text": "3.4 Preparing container images\nWith Nextflow and the container engine on your PATH (load the relevant cluster modules first), run:\ntool_name cache --dry-run\ntool_name cache\n--dry-run lists the workflow’s unique image references without pulling them. Without that flag, cache uses nextflow inspect -concretize to find or pull the images and prints the local paths reported by Nextflow. It does not require tool_name init.\n\n\n\n\n\n\n\n\n\nDetected site\nDefault engine\nShared image library\nWritable Nextflow image cache\n\n\n\n\nBiowulf\nApptainer\n/data/CCBR_Pipeliner/SIFs\n/data/$USER/nxf_singularity_cache\n\n\nFRCE\nSingularity\n/mnt/projects/CCBR-Pipelines/SIFs\n/scratch/cluster_scratch/$USER/nxf_singularity_cache\n\n\nOther\nSingularity\nNextflow default\nNextflow default\n\n\n\nOn Biowulf, -profile biowulf,singularity selects Singularity with the same library and cache. Use -profile apptainer to select Apptainer independently of a site profile.\nNextflow checks the shared image library (apptainer.libraryDir or singularity.libraryDir) before its writable image cache. The library only needs to be readable by users. Images missing from the library go into the user’s Nextflow cache. The engine’s internal download cache (APPTAINER_CACHEDIR or SINGULARITY_CACHEDIR) is separate and must not point to the shared library; leave it at the cluster module’s per-user default.\nTo use a different Nextflow image cache, pass tool_name cache --sif-cache /path/to/cache and pass the matching --sif_cache /path/to/cache Nextflow parameter when running the workflow. This does not change library lookup or the engine’s internal cache. Maintainers with write access to the shared library can use --sif-cache to point to that library when updating a deployment. Ensure any new images are readable by all intended users before making the updated pipeline available.",
     "crumbs": [
       "Home",
       "Usage",
