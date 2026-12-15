@@ -5,8 +5,10 @@ Check out the wiki for a detailed look at customizing this file:
 https://github.com/beardymcjohnface/Snaketool/wiki/Customising-your-Snaketool
 """
 
+import json
 import os
 import pathlib
+import subprocess
 
 import ccbr_tools.pipeline.nextflow
 import ccbr_tools.pipeline.util
@@ -170,6 +172,62 @@ def init(output, **kwargs):
 
 
 @click.command()
+@click.option(
+    "--sif-cache",
+    "--sif_cache",
+    type=click.Path(file_okay=False, path_type=pathlib.Path),
+    help="Directory for downloaded images. Defaults to the selected profile's cache.",
+)
+@click.option(
+    "--dry-run",
+    "--dry_run",
+    is_flag=True,
+    help="List image references without pulling them.",
+)
+def cache(sif_cache, dry_run):
+    """Cache workflow containers using the local cluster's Nextflow profile."""
+    cluster = ccbr_tools.pipeline.nextflow.get_hpc()
+    profile = (
+        cluster.name
+        if cluster and cluster.name in {"biowulf", "frce"}
+        else "singularity"
+    )
+    command = [
+        "nextflow",
+        "inspect",
+        str(repo_base("main.nf")),
+        "-profile",
+        profile,
+        "-format",
+        "json",
+    ]
+    if sif_cache:
+        command.append(f"--sif_cache={sif_cache.expanduser().resolve()}")
+    if not dry_run:
+        command.append("-concretize")
+
+    try:
+        inspection = subprocess.run(command, check=True, capture_output=True, text=True)
+        processes = json.loads(inspection.stdout)["processes"]
+        images = sorted(
+            {process["container"] for process in processes if process.get("container")}
+        )
+    except subprocess.CalledProcessError as error:
+        # Nextflow can report an error on stdout instead of stderr.
+        detail = "\n".join(filter(None, (error.stderr, error.stdout))).strip()
+        raise click.ClickException(
+            f"Container caching failed: {detail or error}"
+        ) from error
+    except (OSError, ValueError, KeyError) as error:
+        raise click.ClickException(f"Container caching failed: {error}") from error
+
+    if not images:
+        raise click.ClickException("Nextflow inspection did not report any containers.")
+    for image in images:
+        click.echo(image)
+
+
+@click.command()
 @click.argument(
     "citation_file",
     type=click.Path(exists=True),
@@ -196,14 +254,13 @@ def cite(citation_file, output_format):
 
 cli.add_command(run)
 cli.add_command(init)
+cli.add_command(cache)
 cli.add_command(cite)
 
 
 def main():
-    cli()
+    cli(prog_name="tool_name")
 
-
-cli(prog_name="tool_name")
 
 if __name__ == "__main__":
     main()
