@@ -45,7 +45,7 @@ cd TOOL_NAME
 
 ### If this is your first time cloning the repo, you may need to install dependencies
 
--   Install nextflow and singularity or docker if needed (biowulf already has these available as modules).
+-   Install Nextflow 25.10.0 or later and Singularity or Docker if needed (Biowulf already has these available as modules).
 
 -   Install the python dependencies with pip
 
