@@ -8,7 +8,6 @@
 ### New features
 
 - new feat 1
-- Publish workflow outputs from explicit output declarations and write collected tool versions to a CSV index. (#109, @kelly-sovacool)
 
 ### Bug fixes
 
