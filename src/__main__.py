@@ -5,10 +5,8 @@ Check out the wiki for a detailed look at customizing this file:
 https://github.com/beardymcjohnface/Snaketool/wiki/Customising-your-Snaketool
 """
 
-import json
 import os
 import pathlib
-import subprocess
 
 import ccbr_tools.pipeline.nextflow
 import ccbr_tools.pipeline.util
@@ -186,43 +184,15 @@ def init(output, **kwargs):
 )
 def cache(sif_cache, dry_run):
     """Cache workflow containers using the local cluster's Nextflow profile."""
-    cluster = ccbr_tools.pipeline.nextflow.get_hpc()
-    profile = (
-        cluster.name
-        if cluster and cluster.name in {"biowulf", "frce"}
-        else "singularity"
-    )
-    command = [
-        "nextflow",
-        "inspect",
-        str(repo_base("main.nf")),
-        "-profile",
-        profile,
-        "-format",
-        "json",
-    ]
-    if sif_cache:
-        command.append(f"--sif_cache={sif_cache.expanduser().resolve()}")
-    if not dry_run:
-        command.append("-concretize")
-
     try:
-        inspection = subprocess.run(command, check=True, capture_output=True, text=True)
-        processes = json.loads(inspection.stdout)["processes"]
-        images = sorted(
-            {process["container"] for process in processes if process.get("container")}
+        images = ccbr_tools.pipeline.nextflow.cache_images(
+            nextfile_path=repo_base("main.nf"),
+            destination=sif_cache,
+            dry_run=dry_run,
         )
-    except subprocess.CalledProcessError as error:
-        # Nextflow can report an error on stdout instead of stderr.
-        detail = "\n".join(filter(None, (error.stderr, error.stdout))).strip()
-        raise click.ClickException(
-            f"Container caching failed: {detail or error}"
-        ) from error
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, RuntimeError) as error:
         raise click.ClickException(f"Container caching failed: {error}") from error
 
-    if not images:
-        raise click.ClickException("Nextflow inspection did not report any containers.")
     for image in images:
         click.echo(image)
 

@@ -1,9 +1,6 @@
-import json
 import subprocess
 from unittest.mock import Mock
 
-import ccbr_tools.pipeline.hpc
-import pytest
 from click.testing import CliRunner
 
 from src.__main__ import cli, repo_base
@@ -52,53 +49,16 @@ def test_subcommands_help():
     )
 
 
-@pytest.mark.parametrize(
-    ("site", "profile"),
-    [
-        ("biowulf", "biowulf"),
-        ("frce", "frce"),
-        ("unknown", "singularity"),
-        ("gha", "singularity"),
-    ],
-)
-def test_cache_inspection(monkeypatch, tmp_path, site, profile):
-    monkeypatch.setattr(
-        "ccbr_tools.pipeline.nextflow.get_hpc",
-        lambda: ccbr_tools.pipeline.hpc.get_hpc(debug=site),
-    )
-    command = [
-        "nextflow",
-        "inspect",
-        str(repo_base("main.nf")),
-        "-profile",
-        profile,
-        "-format",
-        "json",
-    ]
-    inspect = Mock(
+def test_cache_calls_shared_helper(monkeypatch, tmp_path):
+    cache_images = Mock(
         side_effect=[
-            subprocess.CompletedProcess(
-                command,
-                0,
-                json.dumps(
-                    {
-                        "processes": [
-                            {"container": "example/z:1"},
-                            {"container": "example/a:1"},
-                            {"container": "example/z:1"},
-                            {"container": None},
-                        ]
-                    }
-                ),
-            ),
-            subprocess.CompletedProcess(
-                command,
-                0,
-                json.dumps({"processes": [{"container": "/images/example-a-1.img"}]}),
-            ),
+            ["example/a:1", "example/z:1"],
+            ["/images/example-a-1.img"],
         ]
     )
-    monkeypatch.setattr("src.__main__.subprocess.run", inspect)
+    monkeypatch.setattr(
+        "src.__main__.ccbr_tools.pipeline.nextflow.cache_images", cache_images
+    )
     runner = CliRunner()
     destination = tmp_path / "custom cache"
 
@@ -107,34 +67,32 @@ def test_cache_inspection(monkeypatch, tmp_path, site, profile):
     )
     assert dry_run.exit_code == 0, dry_run.output
     assert dry_run.output.splitlines() == ["example/a:1", "example/z:1"]
-    inspect.assert_called_once_with(
-        [*command, f"--sif_cache={destination}"],
-        check=True,
-        capture_output=True,
-        text=True,
+    cache_images.assert_called_once_with(
+        nextfile_path=repo_base("main.nf"),
+        destination=destination,
+        dry_run=True,
     )
-    assert not destination.exists()
 
     result = runner.invoke(cli, ["cache"])
     assert result.exit_code == 0, result.output
     assert result.output.splitlines() == ["/images/example-a-1.img"]
-    inspect.assert_called_with(
-        [*command, "-concretize"], check=True, capture_output=True, text=True
-    )
+    assert cache_images.call_args_list[1].kwargs == {
+        "nextfile_path": repo_base("main.nf"),
+        "destination": None,
+        "dry_run": False,
+    }
 
 
-def test_cache_reports_nextflow_failure(monkeypatch):
-    monkeypatch.setattr("ccbr_tools.pipeline.nextflow.get_hpc", lambda: None)
+def test_cache_reports_helper_failure(monkeypatch):
     monkeypatch.setattr(
-        "src.__main__.subprocess.run",
-        Mock(
-            side_effect=subprocess.CalledProcessError(
-                1, ["nextflow", "inspect"], output="Cannot pull image", stderr=""
-            )
-        ),
+        "src.__main__.ccbr_tools.pipeline.nextflow.cache_images",
+        Mock(side_effect=RuntimeError("Nextflow inspection failed: Cannot pull image")),
     )
 
     result = CliRunner().invoke(cli, ["cache"])
 
     assert result.exit_code == 1
-    assert "Error: Container caching failed: Cannot pull image" in result.output
+    assert (
+        "Error: Container caching failed: Nextflow inspection failed: Cannot pull image"
+        in result.output
+    )
