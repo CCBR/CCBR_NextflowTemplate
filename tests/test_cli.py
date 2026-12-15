@@ -1,6 +1,8 @@
 import csv
 import pathlib
+import shutil
 import subprocess
+import sys
 from unittest.mock import Mock
 
 import pytest
@@ -28,10 +30,67 @@ def run_cli(cwd, *args):
 
 
 def test_help():
-    output = subprocess.run(
-        "bin/tool_name --help", capture_output=True, shell=True, text=True, check=False
-    ).stdout
-    assert "TOOL_NAME" in output
+    result = subprocess.run(
+        [str(TOOL_CLI), "--help"], capture_output=True, text=True, check=True
+    )
+    assert "Usage: tool_name" in result.stdout
+    assert "Commands:" in result.stdout
+
+
+@pytest.mark.parametrize("with_config", [True, False])
+def test_help_reads_metadata_from_installed_config(tmp_path, with_config):
+    source = tmp_path / "src"
+    source.mkdir()
+    shutil.copyfile(repo_base("src", "__main__.py"), source / "__main__.py")
+    shutil.copyfile(repo_base("VERSION"), tmp_path / "VERSION")
+    if with_config:
+        (tmp_path / "nextflow.config").write_text(
+            "manifest {\n"
+            '    name = "example/custom-pipeline"\n'
+            '    description = "A description from the manifest."\n'
+            '    homePage = "https://example.org/docs"\n'
+            "}\n",
+            encoding="utf-8",
+        )
+
+    result = subprocess.run(
+        [sys.executable, "-m", "src", "--help"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    if with_config:
+        assert "A description from the manifest." in result.stdout
+        assert "docs: https://example.org/docs" in result.stdout
+    else:
+        assert "Run the pipeline workflow." in result.stdout
+        assert "Could not read" in result.stderr
+
+
+def test_run_uses_invocation_name_and_manifest_repo(monkeypatch, tmp_path):
+    monkeypatch.setattr("src.__main__._pipeline_repo", "example/custom-pipeline")
+    monkeypatch.setattr("src.__main__._pipeline_name", "custom-pipeline")
+    run_workflow = Mock()
+    monkeypatch.setattr("src.__main__.ccbr_tools.pipeline.nextflow.run", run_workflow)
+    runner = CliRunner()
+    help_result = runner.invoke(cli, ["run", "--help"], prog_name="custom-cli")
+    assert help_result.exit_code == 0, help_result.output
+    assert "custom-cli run --output path/to/outdir --mode slurm" in help_result.output
+
+    (tmp_path / "nextflow.config").touch()
+    result = runner.invoke(
+        cli,
+        ["run", "--main", "example/custom-pipeline", "--output", str(tmp_path)],
+    )
+    assert result.exit_code == 0, result.exception
+    run_workflow.assert_called_once_with(
+        nextfile_path="example/custom-pipeline",
+        mode="slurm",
+        force_all=False,
+        pipeline_name="custom-pipeline",
+        nextflow_args=(),
+    )
 
 
 def test_version():

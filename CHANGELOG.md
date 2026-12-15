@@ -8,6 +8,7 @@
 ### New features
 
 - new feat 1
+- Show the pipeline description and documentation link from `nextflow.config` in CLI help without starting Nextflow. (#112, @kelly-sovacool)
 - Add `tool_name cache` to prepare container images for the detected cluster, with options to list images without pulling and override the download destination. (#106, @kelly-sovacool)
 
 ### Bug fixes

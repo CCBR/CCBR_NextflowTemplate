@@ -47,13 +47,13 @@ See the website for detailed information, documentation, and examples:
    docs/_quarto.yml
    nextflow.config
    pyproject.toml
-   src/__main__.py
    ```
 
 1. Edit `pyproject.toml` and `nextflow.config` with correct metadata for your tool. You will likely need to change:
    - author names and emails
    - dependencies
    - project URLs
+   - `manifest.name`, `manifest.description`, and `manifest.homePage` in `nextflow.config`; the CLI uses these fields, so you do not need to edit `src/__main__.py` for this metadata. Use single-line quoted values without interpolation.
 1. Write your nextflow workflow.
    - Where possible, reuse existing modules and subworklows from [CCBR/nf-modules](https://github.com/CCBR/nf-modules)[^3].
      Also consider contributing new modules & subworkflows to that repository!
