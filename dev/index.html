@@ -511,13 +511,13 @@ README.md
 main.nf
 docs/_quarto.yml
 nextflow.config
-pyproject.toml
-src/__main__.py</code></pre></li>
+pyproject.toml</code></pre></li>
 <li><p>Edit <code>pyproject.toml</code> and <code>nextflow.config</code> with correct metadata for your tool. You will likely need to change:</p>
 <ul>
 <li>author names and emails</li>
 <li>dependencies</li>
 <li>project URLs</li>
+<li><code>manifest.name</code>, <code>manifest.description</code>, and <code>manifest.homePage</code> in <code>nextflow.config</code>; the CLI uses these fields, so you do not need to edit <code>src/__main__.py</code> for this metadata. Use single-line quoted values without interpolation.</li>
 </ul></li>
 <li><p>Write your nextflow workflow.</p>
 <ul>
