@@ -51,6 +51,10 @@ website:
             text: 4. Expected Output
           - href: user-guide/test-info.md
             text: 5. Running Test Data
+          - href: user-guide/params.qmd
+            text: Pipeline Parameters
+          - href: user-guide/genomes.qmd
+            text: Reference Genomes
           - href: user-guide/troubleshooting.md
             text: Troubleshooting
       - section: FAQ

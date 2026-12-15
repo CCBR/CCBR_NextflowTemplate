@@ -11,6 +11,8 @@ on:
     paths:
       - "docs/**"
       - "**.md"
+      - conf/genomes.config
+      - nextflow_schema.json
       - pyproject.toml
       - .github/workflows/docs-quarto.yml
   pull_request:
@@ -18,6 +20,8 @@ on:
     paths:
       - "docs/**"
       - "**.md"
+      - conf/genomes.config
+      - nextflow_schema.json
       - pyproject.toml
       - .github/workflows/docs-quarto.yml
 
