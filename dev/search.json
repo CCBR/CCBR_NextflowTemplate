@@ -108,6 +108,18 @@
     ]
   },
   {
+    "objectID": "user-guide/run.html#slurm-job-summary",
+    "href": "user-guide/run.html#slurm-job-summary",
+    "title": "3. Running the Pipeline",
+    "section": "Slurm job summary",
+    "text": "Slurm job summary\ntool_name run --mode slurm returns as soon as it submits the batch job. When that batch job finishes, the end of its log, log/slurm_&lt;job_id&gt;.log in the launch directory, has a jobby summary of every Slurm task recorded in .nextflow.log. The summary runs after Nextflow exits, so tasks that were cancelled because the workflow failed show their final state. A jobby failure does not change the batch job’s exit status.\njobby is installed with ccbr_tools and must be on the batch job’s PATH. To regenerate the summary after the run, use jobby .nextflow.log --include-completed from the launch directory, or pass the log path set by NXF_LOG_FILE if you customized it.",
+    "crumbs": [
+      "Home",
+      "Usage",
+      "3. Running the Pipeline"
+    ]
+  },
+  {
     "objectID": "user-guide/params.html",
     "href": "user-guide/params.html",
     "title": "How to set pipeline parameters",
@@ -312,7 +324,7 @@
     "href": "changelog.html",
     "title": "Changelog",
     "section": "",
-    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\n\n\n\n\n\ndescription of bug fixed",
+    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\nSlurm batch logs now end with a jobby summary of every pipeline task, including failed and cancelled tasks. (#107, @kelly-sovacool)\n\n\n\n\n\ndescription of bug fixed",
     "crumbs": [
       "Home",
       "Changelog"
@@ -323,7 +335,7 @@
     "href": "changelog.html#tool_name-development-version",
     "title": "Changelog",
     "section": "",
-    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\n\n\n\n\n\ndescription of bug fixed",
+    "text": "change 1\nexample 2\n\n\n\n\n\nnew feat 1\nSlurm batch logs now end with a jobby summary of every pipeline task, including failed and cancelled tasks. (#107, @kelly-sovacool)\n\n\n\n\n\ndescription of bug fixed",
     "crumbs": [
       "Home",
       "Changelog"
