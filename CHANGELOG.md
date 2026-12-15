@@ -8,7 +8,7 @@
 ### New features
 
 - new feat 1
-- Include a `jobby` task summary in the Slurm batch log when a workflow finishes. (#107, @kelly-sovacool)
+- Slurm batch logs now end with a `jobby` summary of every pipeline task, including failed and cancelled tasks. (#107, @kelly-sovacool)
 
 ### Bug fixes
 
