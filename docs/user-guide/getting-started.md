@@ -1,12 +1,21 @@
 # Getting started
 
-<!-- TODO: Update the requirements and installation steps for your pipeline and supported environments. -->
+<!-- TODO: Replace tool_name and confirm the required ccbrpipeliner module version. -->
 
-Install [Nextflow](https://www.nextflow.io/docs/latest/install.html) 25.10.0 or later.
-From the repository checkout, install the pipeline CLI:
+## Biowulf
+
+On [Biowulf](https://hpc.nih.gov/), use the `ccbrpipeliner` module if it includes `tool_name`.
+Start an interactive session and load the module:
 
 ```sh
-pip install -e .
+sinteractive --mem=2g --cpus-per-task=2 --gres=lscratch:200
+module load ccbrpipeliner
+tool_name --help
 ```
 
-Next, [prepare your inputs](preparing-files.md) or try the [bundled example](test-info.md).
+Then [prepare your inputs](preparing-files.md) or try the [bundled example](test-info.md).
+
+## Other platforms
+
+If you're on another platform or the CLI is not available in the Biowulf module,
+[run the pipeline directly with Nextflow](../nextflow.md).

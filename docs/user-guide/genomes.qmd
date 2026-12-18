@@ -14,7 +14,7 @@ aliases: [genomes/]
 <!-- TODO: Update the link to your pipeline's reference config. If the file moves, also update the path in read_genomes below. -->
 
 This list is generated from
-[`conf/genomes.config`](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/conf/genomes.config).
+[`conf/genomes.config`](https://github.com/CCBR/TOOL_NAME/blob/main/conf/genomes.config).
 
 ```{python}
 #| echo: false

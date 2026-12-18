@@ -17,7 +17,7 @@ such as `-profile`.
 ## Parameter reference
 
 This reference is generated from
-[`nextflow_schema.json`](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/nextflow_schema.json).
+[`nextflow_schema.json`](https://github.com/CCBR/TOOL_NAME/blob/main/nextflow_schema.json).
 Edit parameter descriptions there.
 
 ```{python}

@@ -12,10 +12,10 @@ project:
     - "_extensions/CCBR/LICENSE.md"
 
 website:
-  title: "Nextflow Template" # TODO: Replace with the pipeline name.
-  description: "A template for CCBR Nextflow pipelines." # TODO: Describe the pipeline.
-  site-url: https://ccbr.github.io/CCBR_NextflowTemplate # TODO: Set the published docs URL.
-  repo-url: https://github.com/CCBR/CCBR_NextflowTemplate # TODO: Set the pipeline repository URL.
+  title: "TOOL_NAME" # TODO: Replace with the pipeline name.
+  description: "A one-line description of TOOL_NAME" # TODO: Describe the pipeline.
+  site-url: https://ccbr.github.io/TOOL_NAME # TODO: Set the published docs URL.
+  repo-url: https://github.com/CCBR/TOOL_NAME # TODO: Set the pipeline repository URL.
   repo-subdir: docs
   repo-branch: main # TODO: Update if the default branch is not main.
   repo-actions: [edit, source, issue]
@@ -34,7 +34,7 @@ website:
         href: changelog.md
     right:
       - icon: github
-        href: https://github.com/CCBR/CCBR_NextflowTemplate # TODO: Set the pipeline repository URL.
+        href: https://github.com/CCBR/TOOL_NAME # TODO: Set the pipeline repository URL.
   sidebar:
     style: docked
     contents:
@@ -48,6 +48,8 @@ website:
             text: Preparing inputs
           - href: user-guide/run.md
             text: Running the pipeline
+          - href: nextflow.md
+            text: Running Nextflow directly
           - href: user-guide/test-info.md
             text: Test run
           - href: user-guide/output.md

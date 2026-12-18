@@ -1,4 +1,4 @@
-# Nextflow Template
+# TOOL_NAME
 
 A starting point for building a CCBR Nextflow pipeline.
 
