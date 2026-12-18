@@ -1,0 +1,35 @@
+---
+pagetitle: Contributors
+aliases: [contributors/]
+---
+
+# Contributors
+
+```{python}
+#| echo: false
+import os
+import re
+import subprocess
+
+# Use the repository running the GitHub Action, or else the local git remote.
+org_repo = os.environ.get("GITHUB_REPOSITORY")
+if not org_repo:
+    remote_url = subprocess.run(
+        ["git", "remote", "get-url", "origin"], capture_output=True, text=True
+    ).stdout.strip()
+    org_repo = re.sub(r"^.*github\.com[:/]|\.git$", "", remote_url)
+org, repo = org_repo.split("/")
+```
+
+::: {layout-ncol=4}
+
+```{python}
+#| echo: false
+#| output: asis
+from ccbr_tools.github import print_contributor_images
+print_contributor_images(repo=repo, org=org)
+```
+
+:::
+
+View the [contributors graph on GitHub](https://github.com/`{python} org_repo`/graphs/contributors) for more details.

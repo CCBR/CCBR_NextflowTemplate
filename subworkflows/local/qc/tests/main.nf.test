@@ -23,4 +23,24 @@ nextflow_workflow {
 
     }
 
+    test("sarscov2 single-end [fastq] - stub") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = file(params.test_data['sarscov2']['illumina'].test_1_fastq_gz, checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll (
+                { assert workflow.success },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
 }

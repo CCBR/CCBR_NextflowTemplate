@@ -1,0 +1,57 @@
+```{python}
+#| echo: false
+import json
+from pathlib import Path
+
+
+def code(value):
+    if value is None or value == "":
+        return ""
+    if isinstance(value, bool):
+        value = str(value).lower()
+    return f"`{value}`"
+
+
+def description(prop):
+    text = prop.get("description", "")
+    if "enum" in prop:
+        choices = " | ".join(code(value) for value in prop["enum"])
+        text += f" (accepted: {choices})"
+    if "help_text" in prop:
+        # Pandoc requires raw inline HTML for the collapsible help inside a table.
+        text += (
+            " `<details><summary>Help</summary><small>`{=html}"
+            f"{prop['help_text']}"
+            "`</small></details>`{=html}"
+        )
+    return text.strip()
+
+
+def print_params(schema_path):
+    schema = json.loads(Path(schema_path).read_text(encoding="utf-8"))
+    if schema.get("description"):
+        print(f"\n{schema['description']}")
+    for entry in schema["allOf"]:
+        _, definitions, group_name = entry["$ref"].split("/")
+        group = schema[definitions][group_name]
+        required = set(group.get("required", []))
+        print(f"\n### {group['title']}\n")
+        if group.get("description"):
+            print(f"{group['description']}\n")
+        print("| Parameter | Description | Type | Default | Required | Hidden |")
+        print("| --- | --- | --- | --- | --- | --- |")
+        for name, prop in group["properties"].items():
+            types = prop.get("type", "")
+            if not isinstance(types, list):
+                types = [types]
+            row = [
+                code(name),
+                description(prop),
+                " | ".join(code(value) for value in types),
+                code(prop.get("default")),
+                "yes" if name in required else "",
+                "yes" if prop.get("hidden") else "",
+            ]
+            cells = [cell.replace("|", r"\|").replace("\n", " ") for cell in row]
+            print("| " + " | ".join(cells) + " |")
+```

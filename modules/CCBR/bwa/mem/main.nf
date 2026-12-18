@@ -10,7 +10,9 @@ process BWA_MEM {
 
     output:
         tuple val(meta), path("*.bam"), path("*.bai"), emit: bam
-        path  "versions.yml"                         , emit: versions
+        // BWA exits with status 1 after printing its version and usage.
+        tuple val("${task.process}"), val('bwa'), eval('set +o pipefail; bwa 2>&1 | grep -oP "^Version: \\K\\S+"'), emit: versions_bwa, topic: versions
+        tuple val("${task.process}"), val('samtools'), eval('set -o pipefail; samtools --version | sed -n \'1s/^samtools //p\''), emit: versions_samtools, topic: versions
 
     when:
         task.ext.when == null || task.ext.when
@@ -38,16 +40,10 @@ process BWA_MEM {
       --write-index \\
       -o ${prefix}.bam##idx##${prefix}.bam.bai \\
       \$TMP/align.bam
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        bwa: \$(echo \$(bwa 2>&1) | sed 's/^.*Version: //; s/Contact:.*\$//')
-        samtools: \$(echo \$(samtools --version 2>&1) | sed 's/^.*samtools //; s/Using.*\$//')
-    END_VERSIONS
     """
 
     stub:
     """
-    touch ${meta.id}.bam ${meta.id}.bam.bai versions.yml
+    touch ${meta.id}.bam ${meta.id}.bam.bai
     """
 }

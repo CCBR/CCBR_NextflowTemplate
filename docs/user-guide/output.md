@@ -1,6 +1,34 @@
-This should include all pertitant information about output files, including extensions that differentiate files. An example is provided below.
+# Workflow outputs
 
-# 4. Expected Outputs
+The example workflow writes these files under `results/` in the launch directory:
+
+- `yeet/input.txt`: the input samplesheet path, which is also printed in the run log.
+- `pipeline_info/software_versions.csv`: one row per distinct process, tool, and version reported by the tasks that ran.
+- `pipeline_info/`: the existing execution reports, trace, DAG, and provenance files.
+
+Set `--outputDir` to change the results directory and `--publish_dir_mode` to
+change how task files are published (for example, `copy` instead of the default `link`).
+When setting these parameters in a separate `-c` config, also set
+`outputDir = params.outputDir` and `workflow.output.mode = params.publish_dir_mode`
+after the `params` block, as in `conf/ci_stub.config`.
+The bundled test configuration publishes to `results/test/` whether loaded
+with `-profile test` or `-c conf/test.config`.
+
+## Defining outputs in a pipeline
+
+Assign the channels you want to publish in the entry workflow's `publish:`
+section and define their destinations in the top-level `output` block. Files
+emitted by processes are not published automatically.
+
+To include a tool version in the report, have its process send a tuple of
+`(process name, tool name, version)` to `topic: versions`. The entry workflow
+collects these tuples from `channel.topic('versions')`, so subworkflows do not
+need to pass them through as explicit outputs.
+
+## Documenting your pipeline's outputs
+
+Replace these examples with the directory layout and file types users should
+expect from your pipeline. For example:
 
 The following directories are created under the WORKDIR/results directory:
 

@@ -5,7 +5,7 @@ CCBR template for creating Nextflow pipelines <!-- TODO: replace this line with 
 <!-- TODO: replace CCBR/CCBR_NextflowTemplate in these badge links with your OWNER/TOOL_NAME -->
 
 [![build](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/build-nextflow.yml/badge.svg)](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/build-nextflow.yml)
-[![docs](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/docs-mkdocs.yml/badge.svg)](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/docs-mkdocs.yml)
+[![docs](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/docs-quarto.yml/badge.svg)](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/docs-quarto.yml)
 
 See the website for detailed information, documentation, and examples:
 <https://ccbr.github.io/TOOL_NAME/>
@@ -25,7 +25,7 @@ See the website for detailed information, documentation, and examples:
         --confirm
      ```
 1. Read and follow the contributing guidelines in `.github/CONTRIBUTING.md`.
-   Be sure to [install `pre-commit` and its hooks](.github/CONTRIBUTING.md#use-pre-commit-hooks) before making any commits.
+   Be sure to [install `pre-commit` and its hooks](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/.github/CONTRIBUTING.md#use-pre-commit-hooks) before making any commits.
 1. Change all instances of `TOOL_NAME` and `tool_name` throughout the repo with the actual tool name.
    Replace `TOOL_NAME` with the all-caps version (refers to the GitHub repo name)
    and `tool_name` with the lowercase version (refers to the command-line interface). Places include:
@@ -44,25 +44,25 @@ See the website for detailed information, documentation, and examples:
    CITATION.cff
    README.md
    main.nf
-   mkdocs.yml
+   docs/_quarto.yml
    nextflow.config
    pyproject.toml
-   src/__main__.py
    ```
 
 1. Edit `pyproject.toml` and `nextflow.config` with correct metadata for your tool. You will likely need to change:
    - author names and emails
    - dependencies
    - project URLs
+   - `manifest.name`, `manifest.description`, and `manifest.homePage` in `nextflow.config`; the CLI uses these fields, so you do not need to edit `src/__main__.py` for this metadata. Use single-line quoted values without interpolation.
 1. Write your nextflow workflow.
    - Where possible, reuse existing modules and subworklows from [CCBR/nf-modules](https://github.com/CCBR/nf-modules)[^3].
      Also consider contributing new modules & subworkflows to that repository!
 1. Write your documentation in `docs/` and enable GitHub Pages.
    - In settings, go to General > Pages and select the `gh-pages` branch.
-     mkdocs will build your site under the `gh-pages` branch, and GitHub Pages will make it available at `https://OWNER.github.io/TOOL_NAME`.
+     Quarto will render your site (with [quarto-version-selector](https://github.com/CCBR/quarto-version-selector) for versioned docs) under the `gh-pages` branch, and GitHub Pages will make it available at `https://OWNER.github.io/TOOL_NAME`.
 1. Edit the README:
    1. Change the title and description.
-   1. Delete the section [Using this template](README.md##using-this-template).
+   1. Delete the section [Using this template](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/README.md#using-this-template).
 1. You can look for instances of `TOOL_NAME` in case you missed any with grep:
 
    ```sh
@@ -80,6 +80,8 @@ For a list of all repositories that were created from this template, see
 [this GitHub search](https://github.com/search?q=in%3Areadme+sort%3Aupdated+%22CCBR+Nextflow+Template%22&type=repositories).
 
 ## Usage
+
+This workflow requires Nextflow 25.10.0 or later.
 
 Install the tool in edit mode:
 
@@ -99,11 +101,13 @@ Navigate to your project directory and initialize required config files:
 tool_name init
 ```
 
-Run the example
+Run the example:
 
 ```sh
-tool_name run --input "Hello world"
+tool_name run --input assets/samplesheet.csv --mode local
 ```
+
+See the [output guide](docs/user-guide/output.md) for the files written under `results/`.
 
 ![dag](assets/dag.png)
 
@@ -113,7 +117,7 @@ Come across a **bug**? Open an [issue](https://github.com/CCBR/TOOL_NAME/issues)
 
 Have a **question**? Ask it in [discussions](https://github.com/CCBR/TOOL_NAME/discussions).
 
-Want to **contribute** to this project? Check out the [contributing guidelines](docs/contributing.md).
+Want to **contribute** to this project? Check out the [contributing guidelines](https://github.com/CCBR/TOOL_NAME/blob/main/.github/CONTRIBUTING.md).
 
 ## References
 

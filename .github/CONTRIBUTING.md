@@ -45,7 +45,7 @@ cd TOOL_NAME
 
 ### If this is your first time cloning the repo, you may need to install dependencies
 
--   Install nextflow and singularity or docker if needed (biowulf already has these available as modules).
+-   Install Nextflow 25.10.0 or later and Singularity or Docker if needed (Biowulf already has these available as modules).
 
 -   Install the python dependencies with pip
 
@@ -97,6 +97,21 @@ Run the tests with `python -m pytest`.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
+
+New and modified Nextflow modules and subworkflows should be tested with
+[nf-test](https://www.nf-test.com/).
+Following the nf-core convention, tests live next to the code they test
+(e.g. `modules/local/fastqc/tests/main.nf.test`),
+while pipeline-level tests and shared test configuration live in `tests/`.
+Run all nf-tests, or a single test file, from the repository root:
+
+```sh
+nf-test test --profile +docker  # or +singularity
+nf-test test modules/local/fastqc/tests/main.nf.test --profile +docker
+```
+
+If you intentionally change a process's outputs, update the snapshots with
+`--update-snapshot` and commit the updated `*.nf.test.snap` files.
 
 #### document
 
