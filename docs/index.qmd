@@ -1,5 +1,10 @@
 {{< include _overview.qmd >}}
 
+<!-- TODO: replace CCBR/CCBR_NextflowTemplate in these badge links with your OWNER/TOOL_NAME -->
+
+[![build](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/build-nextflow.yml/badge.svg)](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/build-nextflow.yml)
+[![docs](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/docs-quarto.yml/badge.svg)](https://github.com/CCBR/CCBR_NextflowTemplate/actions/workflows/docs-quarto.yml)
+
 [Get started](user-guide/getting-started.qmd) or [run the bundled example](user-guide/test-data.qmd).
 
 ## Help & contributing
