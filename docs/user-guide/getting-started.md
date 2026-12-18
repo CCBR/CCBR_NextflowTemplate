@@ -4,10 +4,12 @@
 
 ## Biowulf
 
-On [Biowulf](https://hpc.nih.gov/), use the `ccbrpipeliner` module if it includes `tool_name`.
+On [Biowulf](https://hpc.nih.gov/), TOOL_NAME is available in the `ccbrpipeliner` module.
 Start an interactive session and load the module:
 
 ```sh
+# # ssh into cluster's head node
+# ssh -Y $USER@biowulf.nih.gov
 sinteractive --mem=2g --cpus-per-task=2 --gres=lscratch:200
 module load ccbrpipeliner
 tool_name --help

@@ -9,7 +9,9 @@ aliases: [genomes/]
 
 {{< include _genome-list.qmd >}}
 
-## Reference genome presets
+## Reference Genomes
+
+These genomes can be passed to the `--genome` parameter.
 
 <!-- TODO: Update the link to your pipeline's reference config. If the file moves, also update the path in read_genomes below. -->
 

@@ -1,4 +1,4 @@
-# Expected outputs
+# Workflow outputs
 
 <!-- TODO: Replace this list with the results directory, key files, and how to interpret them. -->
 

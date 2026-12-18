@@ -71,7 +71,7 @@ website:
   page-footer:
     # TODO: Update the copyright years and organization as needed.
     left: |
-      Copyright &copy; 2023-2026
+      Copyright &copy; 2027
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
 
 filters:
