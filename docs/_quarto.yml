@@ -12,13 +12,14 @@ project:
     - "_extensions/CCBR/LICENSE.md"
 
 website:
-  title: "TOOL_NAME"
-  description: "insert a one-line description of TOOL_NAME here"
-  site-url: https://ccbr.github.io/TOOL_NAME
-  repo-url: https://github.com/CCBR/TOOL_NAME
+  title: "Nextflow Template" # TODO: Replace with the pipeline name.
+  description: "A template for CCBR Nextflow pipelines." # TODO: Describe the pipeline.
+  site-url: https://ccbr.github.io/CCBR_NextflowTemplate # TODO: Set the published docs URL.
+  repo-url: https://github.com/CCBR/CCBR_NextflowTemplate # TODO: Set the pipeline repository URL.
   repo-subdir: docs
-  repo-branch: main
+  repo-branch: main # TODO: Update if the default branch is not main.
   repo-actions: [edit, source, issue]
+  page-navigation: true
   search:
     location: sidebar
   navbar:
@@ -27,37 +28,37 @@ website:
         href: index.md
       - text: User Guide
         href: user-guide/getting-started.md
-      - text: Contributing
+      - text: Developer Guide
         href: contributing.md
       - text: Changelog
         href: changelog.md
     right:
       - icon: github
-        href: https://github.com/CCBR/TOOL_NAME
+        href: https://github.com/CCBR/CCBR_NextflowTemplate # TODO: Set the pipeline repository URL.
   sidebar:
     style: docked
     contents:
       - href: index.md
-        text: Background
-      - section: Usage
+        text: Home
+      - section: User Guide
         contents:
           - href: user-guide/getting-started.md
-            text: 1. Getting Started
+            text: Getting started
           - href: user-guide/preparing-files.md
-            text: 2. Preparing Files
+            text: Preparing inputs
           - href: user-guide/run.md
-            text: 3. Running the Pipeline
-          - href: user-guide/output.md
-            text: 4. Expected Output
+            text: Running the pipeline
           - href: user-guide/test-info.md
-            text: 5. Running Test Data
+            text: Test run
+          - href: user-guide/output.md
+            text: Expected outputs
           - href: user-guide/params.qmd
-            text: Pipeline Parameters
+            text: Parameters
           - href: user-guide/genomes.qmd
-            text: Reference Genomes
+            text: Reference genomes
           - href: user-guide/troubleshooting.md
             text: Troubleshooting
-      - section: FAQ
+      - section: Developer Guide
         contents:
           - href: contributing.md
             text: How to contribute
@@ -66,6 +67,7 @@ website:
       - href: changelog.md
         text: Changelog
   page-footer:
+    # TODO: Update the copyright years and organization as needed.
     left: |
       Copyright &copy; 2023-2026
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)

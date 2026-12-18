@@ -1,5 +1,7 @@
-<!-- the README is inserted here automatically-->
+# Nextflow Template
 
-{{< include ../README.md >}}
+A starting point for building a CCBR Nextflow pipeline.
 
-<!--- write additional info that you only want to appear in the docs index here -->
+<!-- TODO: Replace the title and summary above with your pipeline's name, purpose, and audience. -->
+
+[Get started](user-guide/getting-started.md) or [run the bundled example](user-guide/test-info.md).
