@@ -1,8 +1,6 @@
 project:
   type: website
   output-dir: _site
-  resources:
-    - "_extensions/CCBR/LICENSE.md"
 
 website:
   title: "TOOL_NAME" # TODO: Replace with the pipeline name.
@@ -31,9 +29,7 @@ website:
           - href: user-guide/cli.qmd
           - href: user-guide/test-data.qmd
           - href: user-guide/output.qmd
-            text: Expected outputs
           - href: user-guide/params.qmd
-            text: Parameters
           - href: user-guide/genomes.qmd
           - href: user-guide/troubleshooting.qmd
       - section: Project information
