@@ -1,13 +1,6 @@
 project:
   type: website
   output-dir: _site
-  render:
-    - "*.md"
-    - "*.qmd"
-    - "user-guide/*.md"
-    - "user-guide/*.qmd"
-    - "!_*.md"
-    - "!**/_*.qmd"
   resources:
     - "_extensions/CCBR/LICENSE.md"
 
