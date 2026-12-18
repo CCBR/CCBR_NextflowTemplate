@@ -1,0 +1,7 @@
+<!-- TODO: Update the repository and support links for your pipeline. -->
+
+Come across a **bug**? Open an [issue](https://github.com/CCBR/TOOL_NAME/issues) and include a minimal reproducible example.
+
+Have a **question**? Ask it in [discussions](https://github.com/CCBR/TOOL_NAME/discussions).
+
+Want to **contribute** to this project? Check out the [contributing guidelines](https://github.com/CCBR/TOOL_NAME/blob/main/.github/CONTRIBUTING.md).

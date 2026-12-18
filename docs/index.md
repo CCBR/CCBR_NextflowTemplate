@@ -1,7 +1,7 @@
-# TOOL_NAME
+{{< include _overview.qmd >}}
 
-A starting point for building a CCBR Nextflow pipeline.
+[Get started](user-guide/getting-started.md) or [run the bundled example](user-guide/test-data.qmd).
 
-<!-- TODO: Replace the title and summary above with your pipeline's name, purpose, and audience. -->
+## Help & contributing
 
-[Get started](user-guide/getting-started.md) or [run the bundled example](user-guide/test-info.md).
+{{< include _help.qmd >}}

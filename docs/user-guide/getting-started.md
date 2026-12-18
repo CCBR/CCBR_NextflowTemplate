@@ -15,7 +15,7 @@ module load ccbrpipeliner
 tool_name --help
 ```
 
-Then [prepare your inputs](preparing-files.md) or try the [bundled example](test-info.md).
+Then [prepare your inputs](preparing-files.md) or try the [bundled example](test-data.qmd).
 
 ## Other platforms
 

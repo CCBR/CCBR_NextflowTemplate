@@ -50,8 +50,8 @@ website:
             text: Running the pipeline
           - href: nextflow.md
             text: Running Nextflow directly
-          - href: user-guide/test-info.md
-            text: Test run
+          - href: user-guide/test-data.qmd
+            text: Test data
           - href: user-guide/output.md
             text: Expected outputs
           - href: user-guide/params.qmd

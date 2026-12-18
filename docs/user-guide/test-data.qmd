@@ -1,4 +1,7 @@
-# Test run
+---
+title: Test data
+aliases: [test-info.html]
+---
 
 <!-- TODO: Replace the CLI name, test data path, and expected result with a small end-to-end example for your pipeline. -->
 
