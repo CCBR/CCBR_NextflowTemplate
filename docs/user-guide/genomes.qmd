@@ -3,32 +3,23 @@ pagetitle: Reference Genomes
 aliases: [genomes/]
 ---
 
-# Genomes
+# Reference genomes
+
+<!-- TODO: Document which profiles provide these presets and how to supply a custom reference. Remove this page and its navigation entry if the pipeline does not use reference genomes. -->
 
 {{< include _genome-list.qmd >}}
 
-## Supported reference genomes
-
-These genomes are available on Biowulf. The lists are generated from
-[`conf/genomes.config`](https://github.com/CCBR/TOOL_NAME/blob/main/conf/genomes.config).
-
-### Reference Genomes
+## Reference Genomes
 
 These genomes can be passed to the `--genome` parameter.
 
-```{python}
-#| echo: false
-#| output: asis
-genomes = read_genomes("../../conf/genomes.config")
-print_genomes(genomes, REFERENCE_KEYS)
-```
+<!-- TODO: Update the link to your pipeline's reference config. If the file moves, also update the path in read_genomes below. -->
 
-### Spike-in Genomes
-
-These genomes can be passed to the `--spike_genome` parameter.
+This list is generated from
+[`conf/genomes.config`](https://github.com/CCBR/TOOL_NAME/blob/main/conf/genomes.config).
 
 ```{python}
 #| echo: false
 #| output: asis
-print_genomes(genomes, SPIKE_IN_KEYS)
+print_genomes(read_genomes("../../conf/genomes.config"))
 ```

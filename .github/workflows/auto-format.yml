@@ -64,6 +64,12 @@ jobs:
           done
           git commit -m "ci: 🧜‍♀️ update mermaid diagram SVGs" || echo "nothing to commit"
 
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.31
+      - name: Render README
+        run: quarto render README.qmd
+
       - name: Format
         uses: pre-commit/action@v3.0.1
         continue-on-error: true

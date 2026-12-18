@@ -7,12 +7,12 @@ GENOME_START = re.compile(r"""^\s*['"]([^'"]+)['"]\s*\{""")
 ATTRIBUTE = re.compile(
     r"""^\s*(\w+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^'"/]*?))\s*(?://.*)?$"""
 )
+# TODO: Adjust the required fields to match your pipeline's reference genome presets.
 REFERENCE_KEYS = {
     "bioc_annot", "bioc_txdb", "blacklist_index", "chrom_sizes",
     "chromosomes_dir", "effective_genome_size", "fasta", "gene_info",
     "genes_gtf", "meme_motifs", "reference_index", "species",
 }
-SPIKE_IN_KEYS = {"species", "fasta", "reference_index", "blacklist_bed"}
 
 
 def read_genomes(config):
@@ -32,10 +32,10 @@ def read_genomes(config):
     return genomes
 
 
-def print_genomes(genomes, required_keys):
+def print_genomes(genomes):
     for name, attributes in genomes.items():
-        if required_keys <= attributes.keys():
-            print(f"\n#### `{name}`\n")
+        if REFERENCE_KEYS <= attributes.keys():
+            print(f"\n### `{name}`\n")
             for key, value in attributes.items():
                 print(f"- {key}: `{value}`")
 ```

@@ -1,0 +1,8 @@
+---
+title: License
+---
+
+`TOOL_NAME` is distributed under the MIT License. See the
+[LICENSE file](https://github.com/CCBR/TOOL_NAME/blob/main/LICENSE).
+
+<!-- TODO: Update the license name and repository link if they change. -->

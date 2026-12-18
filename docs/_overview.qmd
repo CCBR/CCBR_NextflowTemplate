@@ -1,0 +1,5 @@
+# TOOL_NAME
+
+CCBR template for creating Nextflow pipelines
+
+<!-- TODO: Replace the title and summary above with your pipeline's name, purpose, and audience. -->

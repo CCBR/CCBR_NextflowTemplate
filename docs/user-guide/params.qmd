@@ -3,36 +3,14 @@ pagetitle: Pipeline Parameters
 aliases: [params/]
 ---
 
-# How to set pipeline parameters
+# Pipeline parameters
 
-Any parameter can be set via the CLI using two hyphens (`--`) followed by the
-parameter name and value. For example:
+Pass pipeline parameters as `--name value` (for example, `--input samplesheet.csv`).
+For a reusable configuration, put parameter values in a YAML or JSON file
+and pass it with `-params-file`. Use single-hyphen flags for Nextflow options
+such as `-profile`.
 
-```sh
-tool_name run --output /data/$USER/tool_name_project \
-    --input assets/samplesheet_hg38.csv \
-    --contrasts assets/contrasts_hg38.csv \
-    --genome hg38
-```
-
-Alternatively, you can create a YAML file with the parameters you want to set.
-This is useful for managing multiple parameters or for sharing configurations
-with others. Here's an example YAML file with some common parameters:
-
-`assets/params.yml`
-
-```YAML
-input: './assets/samplesheet_hg38.csv'
-contrasts: './assets/contrasts_hg38.csv'
-genome: hg38
-```
-
-You can then use these parameters with the `-params-file` option:
-
-```sh
-tool_name run --output /data/$USER/tool_name_project \
-    -params-file assets/params.yml
-```
+<!-- TODO: Update the example parameter above and the schema link below for your pipeline. -->
 
 {{< include _params-table.qmd >}}
 

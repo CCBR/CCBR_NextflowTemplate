@@ -1,6 +1,10 @@
-# Nextflow Template <!-- TODO: replace this header with TOOL_NAME -->
+<!-- README.md is generated from README.qmd. Edit the source and run `quarto render README.qmd`. -->
 
-CCBR template for creating Nextflow pipelines <!-- TODO: replace this line with the description of TOOL_NAME -->
+# TOOL_NAME
+
+CCBR template for creating Nextflow pipelines
+
+<!-- TODO: Replace the title and summary above with your pipeline's name, purpose, and audience. -->
 
 <!-- TODO: replace CCBR/CCBR_NextflowTemplate in these badge links with your OWNER/TOOL_NAME -->
 
@@ -12,68 +16,80 @@ See the website for detailed information, documentation, and examples:
 
 ## Using this template
 
-1. Create a new repository from this template using either of these options:
-   - [**The GitHub web interface**](https://github.com/CCBR/CCBR_NextflowTemplate):
-     Click "Use this template" and "Create a new repository", then choose an owner (e.g. CCBR or another organization) and the repository name as the new tool's name.
-   - [**The GitHub command line interface**](https://cli.github.com/):
-     Replace `OWNER/TOOL_NAME` with your organization (e.g. CCBR) and the actual tool name.
-     ```sh
-     gh repo create OWNER/TOOL_NAME \
-        --description "One-line description of your tool" \
-        --public \
-        --template CCBR/CCBR_NextflowTemplate \
-        --confirm
-     ```
-1. Read and follow the contributing guidelines in `.github/CONTRIBUTING.md`.
-   Be sure to [install `pre-commit` and its hooks](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/.github/CONTRIBUTING.md#use-pre-commit-hooks) before making any commits.
-1. Change all instances of `TOOL_NAME` and `tool_name` throughout the repo with the actual tool name.
-   Replace `TOOL_NAME` with the all-caps version (refers to the GitHub repo name)
-   and `tool_name` with the lowercase version (refers to the command-line interface). Places include:
+1.  Create a new repository from this template using either of these options:
 
-   <!--
-   grep -irl tool_name . | sort | sed "s|\./||"
-   -->
+    - [**The GitHub web interface**](https://github.com/CCBR/CCBR_NextflowTemplate):
+      Click “Use this template” and “Create a new repository”, then choose an owner (e.g. CCBR or another organization) and the repository name as the new tool’s name.
 
-   ```
-   .github/CONTRIBUTING.md
-   .github/ISSUE_TEMPLATE/bug_report.yml
-   .github/ISSUE_TEMPLATE/config.yml
-   .github/workflows/build.yml
-   bin/tool_name
-   CHANGELOG.md
-   CITATION.cff
-   README.md
-   main.nf
-   docs/_quarto.yml
-   nextflow.config
-   pyproject.toml
-   ```
+    - [**The GitHub command line interface**](https://cli.github.com/):
+      Replace `OWNER/TOOL_NAME` with your organization (e.g. CCBR) and the actual tool name.
 
-1. Edit `pyproject.toml` and `nextflow.config` with correct metadata for your tool. You will likely need to change:
-   - author names and emails
-   - dependencies
-   - project URLs
-   - `manifest.name`, `manifest.description`, and `manifest.homePage` in `nextflow.config`; the CLI uses these fields, so you do not need to edit `src/__main__.py` for this metadata. Use single-line quoted values without interpolation.
-1. Write your nextflow workflow.
-   - Where possible, reuse existing modules and subworklows from [CCBR/nf-modules](https://github.com/CCBR/nf-modules)[^3].
-     Also consider contributing new modules & subworkflows to that repository!
-1. Write your documentation in `docs/` and enable GitHub Pages.
-   - In settings, go to General > Pages and select the `gh-pages` branch.
-     Quarto will render your site (with [quarto-version-selector](https://github.com/CCBR/quarto-version-selector) for versioned docs) under the `gh-pages` branch, and GitHub Pages will make it available at `https://OWNER.github.io/TOOL_NAME`.
-1. Edit the README:
-   1. Change the title and description.
-   1. Delete the section [Using this template](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/README.md#using-this-template).
-1. You can look for instances of `TOOL_NAME` in case you missed any with grep:
+      ```sh
+      gh repo create OWNER/TOOL_NAME \
+         --description "One-line description of your tool" \
+         --public \
+         --template CCBR/CCBR_NextflowTemplate \
+         --confirm
+      ```
 
-   ```sh
-   grep -ir "TOOL_NAME" .
-   ```
+2.  Read and follow the contributing guidelines in `.github/CONTRIBUTING.md`.
+    Be sure to [install `pre-commit` and its hooks](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/.github/CONTRIBUTING.md#use-pre-commit-hooks) before making any commits.
 
-   If your repo is not part of CCBR, you will also want to look for instances of "CCBR" and "CCR Collaborative Bioinformatics Resource" and replace them with your organization.
+3.  Change all instances of `TOOL_NAME` and `tool_name` throughout the repo with the actual tool name.
+    Replace `TOOL_NAME` with the all-caps version (refers to the GitHub repo name)
+    and `tool_name` with the lowercase version (refers to the command-line interface). Places include:
 
-   ```sh
-   grep -ir "CCBR\|CCR" .
-   ```
+    <!--
+    grep -irl tool_name . | sort | sed "s|\./||"
+    -->
+
+        .github/CONTRIBUTING.md
+        .github/ISSUE_TEMPLATE/bug_report.yml
+        .github/ISSUE_TEMPLATE/config.yml
+        .github/workflows/build.yml
+        bin/tool_name
+        CHANGELOG.md
+        CITATION.cff
+        README.qmd
+        docs/_overview.qmd
+        main.nf
+        docs/_quarto.yml
+        nextflow.config
+        pyproject.toml
+
+4.  Edit `pyproject.toml` and `nextflow.config` with correct metadata for your tool. You will likely need to change:
+
+    - author names and emails
+    - dependencies
+    - project URLs
+    - `manifest.name`, `manifest.description`, and `manifest.homePage` in `nextflow.config`; the CLI uses these fields, so you do not need to edit `src/__main__.py` for this metadata. Use single-line quoted values without interpolation.
+
+5.  Write your nextflow workflow.
+
+    - Where possible, reuse existing modules and subworklows from [CCBR/nf-modules](https://github.com/CCBR/nf-modules)[^1].
+      Also consider contributing new modules & subworkflows to that repository!
+
+6.  Write your documentation in `docs/` and enable GitHub Pages.
+
+    - Run `git grep -n TODO -- docs/` to find text and settings to update.
+      For complete user guide examples, see the [CHAMPAGNE docs](https://ccbr.github.io/CHAMPAGNE/) and [RENEE docs](https://ccbr.github.io/RENEE_NF/).
+    - In settings, go to General \> Pages and select the `gh-pages` branch.
+      Quarto will render your site (with [quarto-version-selector](https://github.com/CCBR/quarto-version-selector) for versioned docs) under the `gh-pages` branch, and GitHub Pages will make it available at `https://OWNER.github.io/TOOL_NAME`.
+
+7.  Update the title and summary in `docs/_overview.qmd`, which is shared by the website and README.
+    Remove this section from `README.qmd` and run `quarto render README.qmd` to regenerate the GitHub README.
+
+8.  You can look for instances of `TOOL_NAME` in case you missed any with grep:
+
+    ```sh
+    grep -ir "TOOL_NAME" .
+    ```
+
+    If your repo is not part of CCBR, you will also want to look for instances of “CCBR” and “CCR Collaborative Bioinformatics Resource” and replace them with your organization.
+
+    ```sh
+    grep -ir "CCBR\|CCR" .
+    ```
 
 For an example of this template in action, see the [CHAMPAGNE](https://github.com/CCBR/CHAMPAGNE) repo.
 For a list of all repositories that were created from this template, see
@@ -107,11 +123,13 @@ Run the example:
 tool_name run --input assets/samplesheet.csv --mode local
 ```
 
-See the [output guide](docs/user-guide/output.md) for the files written under `results/`.
+See the [output guide](docs/user-guide/output.qmd) for the files written under `results/`.
 
 ![dag](assets/dag.png)
 
 ## Help & Contributing
+
+<!-- TODO: Update the repository and support links for your pipeline. -->
 
 Come across a **bug**? Open an [issue](https://github.com/CCBR/TOOL_NAME/issues) and include a minimal reproducible example.
 
@@ -122,11 +140,11 @@ Want to **contribute** to this project? Check out the [contributing guidelines](
 ## References
 
 This repo was originally generated from the [CCBR Nextflow Template](https://github.com/CCBR/CCBR_NextflowTemplate).
-The template takes inspiration from nektool[^1] and the nf-core template.
-If you plan to contribute your pipeline to nf-core, don't use this template -- instead follow nf-core's instructions[^2].
+The template takes inspiration from nektool[^2] and the nf-core template.
+If you plan to contribute your pipeline to nf-core, don’t use this template – instead follow nf-core’s instructions[^3].
 
-[^1]: nektool https://github.com/beardymcjohnface/nektool
+[^1]: See also our reusable modules and subworkflows for CCBR nextflow pipelines: <https://github.com/CCBR/nf-modules>
 
-[^2]: instructions for nf-core pipelines https://nf-co.re/docs/contributing/tutorials/creating_with_nf_core
+[^2]: nektool https://github.com/beardymcjohnface/nektool
 
-[^3]: See also our reusable modules and subworkflows for CCBR nextflow pipelines: <https://github.com/CCBR/nf-modules>
+[^3]: instructions for nf-core pipelines https://nf-co.re/docs/contributing/tutorials/creating_with_nf_core
