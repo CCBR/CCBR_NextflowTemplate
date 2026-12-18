@@ -115,7 +115,7 @@ Run the example:
 tool_name run --input assets/samplesheet.csv --mode local
 ```
 
-See the [output guide](docs/user-guide/output.md) for the files written under `results/`.
+See the [output guide](docs/user-guide/output.qmd) for the files written under `results/`.
 
 ![dag](assets/dag.png)
 

@@ -21,11 +21,11 @@ Use `-profile apptainer` instead if you use Apptainer. Add `-r` followed by a ta
 
 <!-- TODO: Update the repository, profiles, and input example for your pipeline. -->
 
-In the interactive session from [Getting started](user-guide/getting-started.md), load the Nextflow module and select the `biowulf,slurm` profiles:
+In the interactive session from [Getting started](user-guide/getting-started.qmd), load the Nextflow module and select the `biowulf,slurm` profiles:
 
 ```sh
 module load nextflow
 nextflow run CCBR/TOOL_NAME -profile biowulf,slurm --input samplesheet.csv
 ```
 
-See [Preparing inputs](user-guide/preparing-files.md) and [Parameters](user-guide/params.qmd) for input and configuration options.
+See [Preparing inputs](user-guide/preparing-files.qmd) and [Parameters](user-guide/params.qmd) for input and configuration options.

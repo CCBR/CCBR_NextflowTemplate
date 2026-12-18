@@ -22,28 +22,28 @@ website:
   sidebar:
     style: docked
     contents:
-      - href: index.md
+      - href: index.qmd
         text: Home
       - section: User Guide
         contents:
-          - href: user-guide/getting-started.md
-          - href: user-guide/preparing-files.md
-          - href: user-guide/cli.md
+          - href: user-guide/getting-started.qmd
+          - href: user-guide/preparing-files.qmd
+          - href: user-guide/cli.qmd
           - href: user-guide/test-data.qmd
-          - href: user-guide/output.md
+          - href: user-guide/output.qmd
             text: Expected outputs
           - href: user-guide/params.qmd
             text: Parameters
           - href: user-guide/genomes.qmd
-          - href: user-guide/troubleshooting.md
+          - href: user-guide/troubleshooting.qmd
       - section: Project information
         contents:
           - href: citation.qmd
-          - href: contributing.md
+          - href: contributing.qmd
             text: How to contribute
           - href: contributors.qmd
           - href: license.qmd
-          - href: changelog.md
+          - href: changelog.qmd
   page-footer:
     # TODO: Update the copyright years and organization as needed.
     left: |

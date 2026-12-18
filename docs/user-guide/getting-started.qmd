@@ -15,9 +15,9 @@ module load ccbrpipeliner
 tool_name --help
 ```
 
-Then [prepare your inputs](preparing-files.md) or try the [bundled example](test-data.qmd).
+Then [prepare your inputs](preparing-files.qmd) or try the [bundled example](test-data.qmd).
 
 ## Other platforms
 
 If you're on another platform or the CLI is not available in the Biowulf module,
-[run the pipeline directly with Nextflow](../nextflow.md).
+[run the pipeline directly with Nextflow](../nextflow.qmd).
