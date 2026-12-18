@@ -5,7 +5,19 @@ aliases: [genomes/]
 
 # Reference genomes
 
-<!-- TODO: List supported genome assemblies and profiles, and explain how to supply a custom reference. Remove this page and its navigation entry if the pipeline does not use reference genomes. -->
+<!-- TODO: Document which profiles provide these presets and how to supply a custom reference. Remove this page and its navigation entry if the pipeline does not use reference genomes. -->
 
-<!-- TODO: Update this link to your pipeline's reference configuration. -->
-The template includes example definitions in [`conf/genomes.config`](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/conf/genomes.config).
+{{< include _genome-list.qmd >}}
+
+## Reference genome presets
+
+<!-- TODO: Update the link to your pipeline's reference config. If the file moves, also update the path in read_genomes below. -->
+
+This list is generated from
+[`conf/genomes.config`](https://github.com/CCBR/CCBR_NextflowTemplate/blob/main/conf/genomes.config).
+
+```{python}
+#| echo: false
+#| output: asis
+print_genomes(read_genomes("../../conf/genomes.config"))
+```
