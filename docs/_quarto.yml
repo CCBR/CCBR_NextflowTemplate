@@ -21,17 +21,8 @@ website:
   repo-actions: [edit, source, issue]
   page-navigation: true
   search:
-    location: sidebar
+    location: navbar
   navbar:
-    left:
-      - text: Home
-        href: index.md
-      - text: User Guide
-        href: user-guide/getting-started.md
-      - text: Developer Guide
-        href: contributing.md
-      - text: Changelog
-        href: changelog.md
     right:
       - icon: github
         href: https://github.com/CCBR/TOOL_NAME # TODO: Set the pipeline repository URL.
