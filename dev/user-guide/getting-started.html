@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,6 +71,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../user-guide/preparing-files.html" rel="next">
+<link href="../index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -53,11 +90,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -269,24 +306,6 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../user-guide/getting-started.html"> 
-<span class="menu-text">User Guide</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../contributing.html"> 
-<span class="menu-text">Contributing</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../changelog.html"> 
-<span class="menu-text">Changelog</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CCBR/TOOL_NAME"> <i class="bi bi-github" role="img">
@@ -298,6 +317,7 @@ ul.task-list li input[type="checkbox"] {
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
@@ -305,12 +325,9 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">1. Getting Started</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Getting started</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
@@ -318,65 +335,60 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User Guide</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">1. Getting Started</span></a>
+ <span class="menu-text">Getting started</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2. Preparing Files</span></a>
+ <span class="menu-text">Preparing inputs</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Running the Pipeline</span></a>
+  <a href="../user-guide/cli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Command line</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Test data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Expected Output</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/test-info.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5. Running Test Data</span></a>
+ <span class="menu-text">Workflow outputs</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/params.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pipeline Parameters</span></a>
+ <span class="menu-text">Pipeline parameters</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/genomes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reference Genomes</span></a>
+ <span class="menu-text">Reference genomes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -390,9 +402,15 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Project information</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../contributing.html" class="sidebar-item-text sidebar-link">
@@ -405,14 +423,20 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Contributors</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -423,66 +447,37 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#getting-started" id="toc-getting-started" class="nav-link active" data-scroll-target="#getting-started">Getting started</a>
   <ul class="collapse">
-  <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">1. Getting Started</a></li>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">1.1 Introduction</a></li>
-  <li><a href="#setup-dependencies" id="toc-setup-dependencies" class="nav-link" data-scroll-target="#setup-dependencies">1.2 Setup Dependencies</a></li>
-  <li><a href="#login-to-the-cluster" id="toc-login-to-the-cluster" class="nav-link" data-scroll-target="#login-to-the-cluster">1.3 Login to the cluster</a></li>
-  <li><a href="#load-an-interactive-session" id="toc-load-an-interactive-session" class="nav-link" data-scroll-target="#load-an-interactive-session">1.4 Load an interactive session</a></li>
+  <li><a href="#biowulf" id="toc-biowulf" class="nav-link" data-scroll-target="#biowulf">Biowulf</a></li>
+  <li><a href="#other-platforms" id="toc-other-platforms" class="nav-link" data-scroll-target="#other-platforms">Other platforms</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/getting-started.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/getting-started.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">1. Getting Started</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Getting started</a></li></ol></nav></header>
 
 
 
 
 
-<p>This should set the stage for all of the pipeline requirements. Examples are listed below.</p>
-<section id="overview" class="level1">
-<h1>Overview</h1>
-<p>The CARLISLE github repository is stored locally, and will be used for project deployment. Multiple projects can be deployed from this one point simultaneously, without concern.</p>
-<section id="getting-started" class="level2">
-<h2 class="anchored" data-anchor-id="getting-started">1. Getting Started</h2>
+<section id="getting-started" class="level1">
+<h1>Getting started</h1>
+<!-- TODO: Replace tool_name and confirm the required ccbrpipeliner module version. -->
+<section id="biowulf" class="level2">
+<h2 class="anchored" data-anchor-id="biowulf">Biowulf</h2>
+<p>On <a href="https://hpc.nih.gov/">Biowulf</a>, TOOL_NAME is available in the <code>ccbrpipeliner</code> module. Start an interactive session and load the module:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># # ssh into cluster's head node</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ssh -Y $USER@biowulf.nih.gov</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sinteractive</span> <span class="at">--mem</span><span class="op">=</span>2g <span class="at">--cpus-per-task</span><span class="op">=</span>2 <span class="at">--gres</span><span class="op">=</span>lscratch:200</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load ccbrpipeliner</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">tool_name</span> <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then <a href="../user-guide/preparing-files.html">prepare your inputs</a> or try the <a href="../user-guide/test-data.html">bundled example</a>.</p>
 </section>
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">1.1 Introduction</h2>
-<p>The CARLISLE Pipelie beings with raw FASTQ files and performs trimming followed by alignment using <a href="https://bowtie-bio.sourceforge.net/bowtie2/index.shtml">BOWTIE2</a>. Data is then normalized through either the use of an user-species species (IE E.Coli) spike-in control or through the determined library size. Peaks are then called using <a href="https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html">MACS2</a>, <a href="https://github.com/FredHutch/SEACR">SEACR</a>, and <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02707-w">GoPEAKS</a> with various options selected by the user. Peaks are then annotated, and summarized into reports. If designated, differential analysis is performed using <a href="https://bioconductor.org/packages/release/bioc/html/DESeq2.html">DESEQ2</a>. QC reports are also generated with each project using <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FASTQC</a> and <a href="https://multiqc.info/">MULTIQC</a>. Annotations are added using <a href="http://homer.ucsd.edu/homer/ngs/annotation.html">HOMER</a> and <a href="https://github.com/stjude/ROSE">ROSE</a>. GSEA Enrichment analysis predictions are added using <a href="https://bioconductor.org/packages/devel/bioc/vignettes/chipenrich/inst/doc/chipenrich-vignette.html">CHIPENRICH</a>.</p>
-<p>The following are sub-commands used within CARLISLE:</p>
-<ul>
-<li>initialize: initialize the pipeline</li>
-<li>dryrun: predict the binding of peptides to any MHC molecule</li>
-<li>cluster: execute the pipeline on the Biowulf HPC</li>
-<li>local: execute a local, interactive, session</li>
-<li>git: execute GitHub actions</li>
-<li>unlock: unlock directory</li>
-<li>DAG: create DAG report</li>
-<li>report: create SNAKEMAKE report</li>
-<li>testrun: copies test manifests and files to WORKDIR</li>
-</ul>
-</section>
-<section id="setup-dependencies" class="level2">
-<h2 class="anchored" data-anchor-id="setup-dependencies">1.2 Setup Dependencies</h2>
-<p>CARLISLE has several dependencies listed below. These dependencies can be installed by a sysadmin. All dependencies will be automatically loaded if running from Biowulf.</p>
-<ul>
-<li>bedtools: “bedtools/2.30.0”</li>
-<li>bedops: “bedops/2.4.40”</li>
-</ul>
-</section>
-<section id="login-to-the-cluster" class="level2">
-<h2 class="anchored" data-anchor-id="login-to-the-cluster">1.3 Login to the cluster</h2>
-<p>CARLISLE has been exclusively tested on Biowulf HPC. Login to the cluster’s head node and move into the pipeline location.</p>
-<pre><code># ssh into cluster's head node
-ssh -Y $USER@biowulf.nih.gov</code></pre>
-</section>
-<section id="load-an-interactive-session" class="level2">
-<h2 class="anchored" data-anchor-id="load-an-interactive-session">1.4 Load an interactive session</h2>
-<p>An interactive session should be started before performing any of the pipeline sub-commands, even if the pipeline is to be executed on the cluster.</p>
-<pre><code># Grab an interactive node
-sinteractive --time=12:00:00 --mem=8gb  --cpus-per-task=4 --pty bash</code></pre>
+<section id="other-platforms" class="level2">
+<h2 class="anchored" data-anchor-id="other-platforms">Other platforms</h2>
+<p>If you’re on another platform or the CLI is not available in the Biowulf module, <a href="../nextflow.html">run the pipeline directly with Nextflow</a>.</p>
 
 
 </section>
@@ -1013,15 +1008,27 @@ sinteractive --time=12:00:00 --mem=8gb  --cpus-per-task=4 --pty bash</code></pre
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Home">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Home</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../user-guide/preparing-files.html" class="pagination-link" aria-label="Preparing inputs">
+        <span class="nav-page-text">Preparing inputs</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Copyright © 2023-2026 <a href="https://github.com/CCBR">CCR Collaborative Bioinformatics Resource</a></p>
+<p>Copyright © 2027 <a href="https://github.com/CCBR">CCR Collaborative Bioinformatics Resource</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/getting-started.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/getting-started.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/TOOL_NAME/edit/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/blob/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/TOOL_NAME/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
