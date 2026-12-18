@@ -1,0 +1,9 @@
+---
+title: Citation
+---
+
+The citation metadata for `TOOL_NAME` is maintained in
+[`CITATION.cff`](https://github.com/CCBR/TOOL_NAME/blob/main/CITATION.cff).
+Use that file when citing the pipeline.
+
+<!-- TODO: Update the pipeline name and repository link. -->
