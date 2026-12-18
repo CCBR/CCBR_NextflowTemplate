@@ -48,8 +48,6 @@ website:
             text: Preparing inputs
           - href: user-guide/run.md
             text: Command line
-          - href: nextflow.md
-            text: Running Nextflow directly
           - href: user-guide/test-data.qmd
             text: Test data
           - href: user-guide/output.md
