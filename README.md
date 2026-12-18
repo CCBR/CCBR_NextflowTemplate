@@ -2,7 +2,7 @@
 
 # TOOL_NAME
 
-A starting point for building a CCBR Nextflow pipeline.
+CCBR template for creating Nextflow pipelines
 
 <!-- TODO: Replace the title and summary above with your pipeline's name, purpose, and audience. -->
 
