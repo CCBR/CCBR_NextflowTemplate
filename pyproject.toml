@@ -71,6 +71,11 @@ readme = {file = "README.md"}
 [tool.pixi.workspace]
 channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64"]
+requires-pixi = ">=0.71"
+
+[tool.pixi.workspace.conda-pypi-map]
+# Use upstream mapping data without fetching from Pixi's default mapping service.
+conda-forge = { location = "https://raw.githubusercontent.com/prefix-dev/parselmouth/main/files/v0/conda-forge/compressed_mapping.json", mapping-mode = "replace" }
 
 [tool.pixi.pypi-dependencies]
 TOOL_NAME = { path = ".", editable = true }
