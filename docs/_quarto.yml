@@ -47,7 +47,7 @@ website:
           - href: user-guide/preparing-files.md
             text: Preparing inputs
           - href: user-guide/run.md
-            text: Running the pipeline
+            text: Command line
           - href: nextflow.md
             text: Running Nextflow directly
           - href: user-guide/test-data.qmd
