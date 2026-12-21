@@ -155,10 +155,12 @@ def run(ctx, main_path, output, _mode, force_all, **kwargs):
 
     Use the init command to initialize the output directory before running.
     """
-    if main_path != _pipeline_repo and not os.path.exists(main_path):
-        raise FileNotFoundError(
-            f"Path to the pipeline main.nf file not found: {main_path}"
-        )
+    if main_path != _pipeline_repo:
+        if not os.path.exists(main_path):
+            raise FileNotFoundError(
+                f"Path to the pipeline main.nf file not found: {main_path}"
+            )
+        main_path = pathlib.Path(main_path).resolve(strict=True)
     output_dir = output if isinstance(output, pathlib.Path) else pathlib.Path(output)
     if not output_dir.is_dir() or not (output_dir / "nextflow.config").exists():
         raise FileNotFoundError(

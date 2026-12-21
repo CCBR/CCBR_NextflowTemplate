@@ -19,5 +19,8 @@ tool_name run --mode slurm --input /path/to/samplesheet.csv \
   -profile test -params-file /path/to/params.yml
 ```
 
+The CLI resolves symlinks in the local workflow path before launching Nextflow
+so the strict parser can load workflows from symlinked checkouts.
+
 See [Parameters](../user-guide/params.qmd) for available pipeline options. To
 run without the CLI, see [Running Nextflow directly](../user-guide/nextflow.qmd).
