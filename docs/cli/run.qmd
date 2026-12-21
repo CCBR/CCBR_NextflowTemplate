@@ -1,0 +1,23 @@
+---
+title: "tool_name run"
+---
+
+After [loading the Biowulf module](../user-guide/getting-started.qmd#biowulf)
+and [preparing your inputs](../user-guide/preparing-files.qmd), submit a run:
+
+```sh
+tool_name run --output /path/to/project --mode slurm --input /path/to/samplesheet.csv
+```
+
+`--mode slurm` submits a driver job to Slurm; use `--mode local` to run Nextflow
+in the current shell. The default output directory is the current directory. For
+a reusable set of parameters, pass a YAML or JSON file with `-params-file`;
+Nextflow options such as `-profile` can also be passed through:
+
+```sh
+tool_name run --mode slurm --input /path/to/samplesheet.csv \
+  -profile test -params-file /path/to/params.yml
+```
+
+See [Parameters](../user-guide/params.qmd) for available pipeline options. To
+run without the CLI, see [Running Nextflow directly](../user-guide/nextflow.qmd).

@@ -1,0 +1,25 @@
+---
+title: CLI reference
+aliases: [/user-guide/cli.html]
+---
+
+Use the pipeline CLI to initialize a project, run the workflow, or prepare
+container images. See the command pages for usage and options.
+
+## Initialize a project {#initialize-a-project}
+
+See [`tool_name init`](init.qmd) to initialize a launch directory.
+
+## Run the pipeline {#run-the-pipeline}
+
+See [`tool_name run`](run.qmd) to submit a run. For available pipeline
+parameters, see the [User Guide parameter reference](../user-guide/params.qmd).
+
+## Cache container images {#cache-container-images}
+
+See [`tool_name cache`](cache.qmd) to prepare container images.
+
+## Citation {#citation}
+
+Print the pipeline citation with `tool_name cite` or see the
+[Citation](../citation.qmd) page.

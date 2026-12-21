@@ -26,11 +26,19 @@ website:
         contents:
           - href: user-guide/getting-started.qmd
           - href: user-guide/preparing-files.qmd
-          - href: user-guide/cli.qmd
           - href: user-guide/test-data.qmd
           - href: user-guide/output.qmd
           - href: user-guide/params.qmd
           - href: user-guide/genomes.qmd
+      - section: CLI reference
+        contents:
+          - href: cli/index.qmd
+            text: Overview
+          - href: cli/init.qmd
+          - href: cli/run.qmd
+          - href: cli/cache.qmd
+      - section: FAQ
+        contents:
           - href: user-guide/troubleshooting.qmd
       - section: About
         contents:

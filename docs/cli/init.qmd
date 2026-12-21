@@ -1,0 +1,16 @@
+---
+title: "tool_name init"
+---
+
+Initialize a launch directory by copying the pipeline's configuration files
+into it. By default, the current directory is used:
+
+```sh
+tool_name init
+```
+
+To use a separate launch directory, pass `--output`:
+
+```sh
+tool_name init --output /path/to/project
+```

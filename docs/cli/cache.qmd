@@ -1,0 +1,18 @@
+---
+title: "tool_name cache"
+---
+
+`tool_name cache` uses the detected cluster's Nextflow profile to prepare
+workflow container images. Run it where Nextflow and Apptainer or Singularity
+are available. Initialization is not required.
+
+```sh
+tool_name cache --dry-run
+tool_name cache
+```
+
+`--dry-run` lists image references without pulling them. Otherwise, images
+already available in the cluster's shared library are reused and missing images
+are pulled into your writable cache. To choose another cache directory, pass
+`--sif-cache` to `tool_name cache` and the same path as `--sif_cache` to
+`tool_name run`.
