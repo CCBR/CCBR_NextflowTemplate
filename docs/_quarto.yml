@@ -12,7 +12,7 @@ website:
   repo-actions: [edit, source, issue]
   page-navigation: true
   search:
-    location: navbar
+    location: sidebar
   navbar:
     right:
       - icon: github
