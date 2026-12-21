@@ -93,6 +93,30 @@ def test_run_uses_invocation_name_and_manifest_repo(monkeypatch, tmp_path):
     )
 
 
+def test_run_resolves_local_workflow_before_changing_directory(monkeypatch, tmp_path):
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    workflow = checkout / "main.nf"
+    workflow.touch()
+    (tmp_path / "linked-checkout").symlink_to(checkout, target_is_directory=True)
+
+    output_dir = tmp_path / "output"
+    output_dir.mkdir()
+    (output_dir / "nextflow.config").touch()
+    monkeypatch.chdir(tmp_path)
+    run_workflow = Mock()
+    monkeypatch.setattr("src.__main__.ccbr_tools.pipeline.nextflow.run", run_workflow)
+
+    result = CliRunner().invoke(
+        cli,
+        ["run", "--main", "linked-checkout/main.nf", "--output", str(output_dir)],
+    )
+
+    assert result.exit_code == 0, result.exception
+    run_workflow.assert_called_once()
+    assert run_workflow.call_args.kwargs["nextfile_path"] == workflow.resolve()
+
+
 def test_version():
     output = subprocess.run(
         "bin/tool_name --version",
