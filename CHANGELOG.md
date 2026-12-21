@@ -14,6 +14,7 @@
 ### Bug fixes
 
 - description of bug fixed
+- Fix `tool_name run` so Nextflow's strict parser can load workflows from symlinked checkouts. (#116, @kelly-sovacool)
 - Reuse shared container images on Biowulf and FRCE without writing to the shared library, and use a per-user cache for missing images. (#106, @kelly-sovacool)
 
 ## TOOL_NAME v0.1.0
