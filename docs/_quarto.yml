@@ -45,6 +45,9 @@ website:
     left: |
       Copyright &copy; 2023
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
+    right:
+      - text: bioinformatics.ccr.cancer.gov
+        href: https://bioinformatics.ccr.cancer.gov/
 
 filters:
   - version-selector
