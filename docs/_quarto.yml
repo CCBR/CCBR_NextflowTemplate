@@ -32,7 +32,7 @@ website:
           - href: user-guide/params.qmd
           - href: user-guide/genomes.qmd
           - href: user-guide/troubleshooting.qmd
-      - section: Project information
+      - section: About
         contents:
           - href: citation.qmd
           - href: contributing.qmd
@@ -41,9 +41,9 @@ website:
           - href: license.qmd
           - href: changelog.qmd
   page-footer:
-    # TODO: Update the copyright years and organization as needed.
+    # TODO: Update the copyright years and organization as needed to match the LICENSE file
     left: |
-      Copyright &copy; 2027
+      Copyright &copy; 2023
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
 
 filters:
