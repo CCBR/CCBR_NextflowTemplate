@@ -2,7 +2,6 @@
 
 ### API-breaking changes
 
-- Use `--sif-cache` instead of `--sif_cache` with `tool_name cache`. (#120, @kelly-sovacool)
 - change 1
 - example 2
 
