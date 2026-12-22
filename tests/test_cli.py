@@ -187,6 +187,20 @@ def test_cache_calls_shared_helper(monkeypatch, tmp_path):
     }
 
 
+def test_cache_rejects_underscore_option(monkeypatch, tmp_path):
+    cache_images = Mock(return_value=[])
+    monkeypatch.setattr(
+        "src.__main__.ccbr_tools.pipeline.nextflow.cache_images", cache_images
+    )
+
+    result = CliRunner().invoke(cli, ["cache", "--sif_cache", str(tmp_path)])
+
+    assert result.exit_code == 2
+    assert "No such option" in result.output
+    assert "--sif_cache" in result.output
+    cache_images.assert_not_called()
+
+
 def test_cache_reports_helper_failure(monkeypatch):
     monkeypatch.setattr(
         "src.__main__.ccbr_tools.pipeline.nextflow.cache_images",

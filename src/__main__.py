@@ -200,7 +200,6 @@ def init(output, **kwargs):
 @click.command()
 @click.option(
     "--sif-cache",
-    "--sif_cache",
     type=click.Path(file_okay=False, path_type=pathlib.Path),
     help="Directory for downloaded images. Defaults to the selected profile's cache.",
 )
